@@ -1,0 +1,128 @@
+:root{
+    --bg-nav: #000000;
+    --head: #ffffff;
+    --bg: #142e64;
+    --btn-color: #67fd09ad;
+    --bg-box: #0b7261;
+    --border-head: #037c23;
+}
+body.light{
+    --bg-nav: #ffffff;
+    --btn-color: #00cd4485;
+    --head: #000000;
+    --bg: #09d0fd;
+    --border-head: #09a15d;
+    --bg-box: #0b7261;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    color: var(--head);
+    text-align: center;
+    gap: 1em;
+}
+
+.hero .btn {
+    padding: 0.75em 1.5em;
+    background-color: var(--btn-color);
+    color: var(--head);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.5em;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 10px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    font-size: 1em;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hero .btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+.hero h2 { font-size: 3em; }
+.hero p { font-size: 1.5em; }
+
+/* Discription Section */
+.discription {
+    background-color: var(--bg-box);
+    padding: 1em;
+    color: var(--head);
+}
+
+.discription h2{
+    text-decoration: none;
+    border-bottom: 10px solid var(--border-head) ;
+    border-radius: 0.5em;
+    display: inline-block;
+    padding-bottom: 0.25em;
+}
+
+.discription p {
+    margin-top: 1em;
+    font-size: 1.25em;
+    line-height: 1;
+}
+
+.discription > div {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.discription > div > section {
+    flex: 0 0 25%;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    gap: 1rem;
+    padding: 1em;
+    background-color: var(--bg-nav);
+    align-items: center;
+    border-radius: 1em;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    margin-top: .25em;
+    z-index: 999;
+}
+
+.navbar:hover {
+    background-color: var(--bg-nav);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 10px 20px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar a {
+    text-decoration: none;
+    display: flex;
+    text-align: center;
+    justify-content: flex-end;
+}
+
+.navbar h1{
+    color: var(--head);
+    margin-right: auto;
+    font-size: 2em;
+    display: flex;
+    justify-content: flex-start;
+}
