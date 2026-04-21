@@ -1,0 +1,147 @@
+---
+title: Language Overview
+description: Core information, supported types, and current language features
+---
+
+# TACA Language Overview
+
+This page is based on the current public `Hamshik/TACA-lang` repository.
+
+According to the repository README:
+
+- The project is referred to there as `Tarkiq-lang`
+- The name is described as meaning "Smart Optimizer"
+- The project provides a shell build script: `./build.sh`
+- The sample command in the README is `./bin/Complier examples/source/test.tq`
+
+## Current Focus
+
+From the parser and AST definitions, the language currently appears to focus on:
+
+- Expression-oriented syntax with explicit statement terminators
+- Static data types
+- Mutable and immutable values
+- Functions with typed parameters and optional return types
+- Control flow using `if`, `for`, and `while`
+- Pointer-style address and dereference operators
+- Arithmetic, comparison, logical, and bitwise operations
+- Function calls and return statements
+
+## Supported Literal Kinds
+
+The parser currently recognizes these literal forms:
+
+- Numbers
+- Strings
+- Characters
+- Booleans
+- Identifiers
+
+## Supported Data Types
+
+The AST currently defines these built-in types:
+
+### Signed integers
+
+- `i8`
+- `i16`
+- `i32`
+- `i64`
+- `i128`
+
+### Floating-point types
+
+- `f32`
+- `f64`
+- `f128`
+
+### Unsigned floating-point-like internal variants
+
+- `uf32`
+- `uf64`
+- `uf128`
+
+### Unsigned integers
+
+- `u8`
+- `u16`
+- `u32`
+- `u64`
+- `u128`
+
+### Other core types
+
+- `bool`
+- `string`
+- `char`
+- `void`
+- pointer types
+
+## Feature Summary
+
+### Variables
+
+The declaration system supports mutability and typed declarations.
+
+For documentation purposes, use this readable form for variable declarations:
+
+```taca
+var [mut] <datatype> <name> = <value>;
+```
+
+Notes:
+
+- `mut` is optional
+- Without `mut`, the variable is immutable
+- With `mut`, the variable is mutable
+
+### Functions
+
+Functions are defined with the `fn` keyword.
+
+The parser supports both forms:
+
+```taca
+fn i32 add(i32 a, i32 b) {
+    return a + b;
+}
+```
+
+```taca
+fn logValue(i32 value) {
+    return;
+}
+```
+
+This means:
+
+- A function may declare an explicit return type
+- If no return type is written, the parser treats it as `void`
+
+### Control Flow
+
+The current grammar supports:
+
+- `if`
+- `if ... else`
+- `for`
+- `while`
+- `return`
+
+### Operators
+
+The language currently supports:
+
+- Arithmetic operators
+- Compound assignment operators
+- Logical operators
+- Comparison operators
+- Bitwise operators
+- Shift operators
+- Unary operators
+- Postfix increment and decrement
+- Function calls
+
+## Source Note
+
+This page is a human-readable summary of the current repository implementation, not a formal language specification.

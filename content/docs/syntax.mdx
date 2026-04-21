@@ -1,0 +1,302 @@
+---
+title: Syntax Guide
+description: Human-readable syntax derived from src/parser/parser.y
+---
+
+# TACA Syntax Guide
+
+This page translates the current parser grammar into a more readable documentation format.
+
+Variable declaration syntax is documented using the rule you provided, rather than repeating the raw parser forms.
+
+## Statements
+
+Most statements end with a semicolon:
+
+```taca
+expression;
+assignment;
+return;
+```
+
+Control-flow and block statements do not need a trailing semicolon:
+
+```taca
+if { condition } statement
+while (condition) statement
+for (init : end) statement
+```
+
+## Blocks
+
+Blocks use braces:
+
+```taca
+{
+    statement;
+    anotherStatement;
+}
+```
+
+## Variable Declarations
+
+Use the following readable declaration format:
+
+```taca
+var [mut] <datatype> <name> = <value>;
+```
+
+Examples:
+
+```taca
+var i32 count = 0;
+var mut i32 total = 10;
+var string title = "Hello";
+```
+
+Rules:
+
+- `mut` is optional
+- Without `mut`, the variable is immutable
+- With `mut`, the variable is mutable
+
+## Assignments
+
+Basic assignment:
+
+```taca
+name = value;
+```
+
+Compound assignments:
+
+```taca
+name += value;
+name -= value;
+name *= value;
+name /= value;
+name %= value;
+name **= value;
+name <<= value;
+name >>= value;
+```
+
+The grammar also allows assignment to a dereferenced target:
+
+```taca
+*ptr = value;
+```
+
+## Functions
+
+Function with explicit return type:
+
+```taca
+fn i32 add(i32 a, i32 b) {
+    return a + b;
+}
+```
+
+Function with implicit `void` return type:
+
+```taca
+fn printValue(i32 value) {
+    return;
+}
+```
+
+### Parameters
+
+Parameters use:
+
+```taca
+<type> <name>
+```
+
+Example:
+
+```taca
+fn bool valid(i32 count, bool ready) {
+    return ready;
+}
+```
+
+### Pointer-like Parameter Types
+
+The grammar also supports a pointer-style type form:
+
+```taca
+<type>& <name>
+```
+
+## Function Calls
+
+Function calls use normal parentheses:
+
+```taca
+sum(1, 2)
+printValue(total)
+```
+
+Arguments are comma-separated.
+
+## Conditionals
+
+The parser uses brace-wrapped conditions for `if`:
+
+```taca
+if { condition } statement
+```
+
+With `else`:
+
+```taca
+if { condition } statement else statement
+```
+
+Example:
+
+```taca
+if { count > 0 } {
+    return count;
+} else {
+    return 0;
+}
+```
+
+## While Loops
+
+`while` uses parentheses:
+
+```taca
+while (condition) statement
+```
+
+Example:
+
+```taca
+while (count < 10) {
+    count += 1;
+}
+```
+
+## For Loops
+
+The parser currently uses a colon-based `for` syntax:
+
+```taca
+for (init : end) statement
+for (init : end : step) statement
+```
+
+Examples:
+
+```taca
+for (i = 0 : i < 10) {
+    printValue(i);
+}
+```
+
+```taca
+for (i = 0 : i < 10 : i += 1) {
+    printValue(i);
+}
+```
+
+`init` can be either:
+
+- a declaration
+- an assignment
+
+## Expressions
+
+The grammar supports these expression categories.
+
+### Arithmetic
+
+```taca
+a + b
+a - b
+a * b
+a / b
+a % b
+a ** b
+```
+
+### Comparison
+
+```taca
+a == b
+a != b
+a < b
+a <= b
+a > b
+a >= b
+```
+
+### Logical
+
+```taca
+a && b
+a || b
+!a
+```
+
+### Bitwise
+
+```taca
+a & b
+a | b
+a ^ b
+~a
+a << b
+a >> b
+```
+
+### Unary
+
+```taca
++a
+-a
+&a
+*ptr
+```
+
+### Postfix Update
+
+```taca
+count++
+count--
+```
+
+## Grouping
+
+The grammar supports grouped expressions with parentheses:
+
+```taca
+(a + b)
+```
+
+It also accepts square-bracket grouping in expressions:
+
+```taca
+[a + b]
+```
+
+## Return Statements
+
+Return with a value:
+
+```taca
+return value;
+```
+
+Return without a value:
+
+```taca
+return;
+```
+
+## Implementation Note
+
+This guide reflects the current parser grammar in `src/parser/parser.y`, so some syntax choices may look lower-level than a polished language reference. If the compiler evolves, this page should be updated alongside the grammar.
