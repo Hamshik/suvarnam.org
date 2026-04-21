@@ -10,3 +10,15 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+
+header:has(nav) {
+  margin: 5px !important;
+  padding: 10px !important;
+  border-width: 0px !important;
+  border-color: var(--color-fd-ring) !important;
+  border-style: solid !important;
+}
+
+nav{ 
+  border-radius: 4em !important;
+}

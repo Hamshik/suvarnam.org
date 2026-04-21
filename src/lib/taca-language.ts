@@ -7,5 +7,5 @@ export const tacaLanguage: LanguageRegistration = {
   ...grammar,
   name: 'taca',
   displayName: 'TACA',
-  aliases: ['tarkiq', 'tarkiq-lang'],
+  aliases: [],
 };

@@ -2,6 +2,7 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { appName, gitConfig } from './shared';
 import { url } from 'inspector/promises';
 
+
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
