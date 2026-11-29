@@ -1,302 +1,222 @@
 ---
 title: Syntax Guide
-description: Human-readable syntax derived from src/parser/parser.y
+description: Syntax accepted by the current parser grammar
 ---
 
-# TACA Syntax Guide
+# Suvarnam Syntax Guide
 
-This page translates the current parser grammar into a more readable documentation format.
+This guide follows `suvarnam/src/frontend/parser/parser.yy` and the `.ly` grammar files it includes.
 
-Variable declaration syntax is documented using the rule you provided, rather than repeating the raw parser forms.
+## Programs and imports
 
-## Statements
+Imports appear before top-level functions and statements. An import takes a string literal and no semicolon:
 
-Most statements end with a semicolon:
-
-```taca
-expression;
-assignment;
-return;
+```suvarnam
+import "math.sa"
 ```
 
-Control-flow and block statements do not need a trailing semicolon:
+Top-level statements can be function definitions or expression statements.
 
-```taca
-if { condition } statement
-while (condition) statement
-for (init : end) statement
-```
+## Statements and blocks
 
-## Blocks
+Assignments, expression statements, returns, `break`, and `continue` end with a semicolon. Blocks use braces and contain statements:
 
-Blocks use braces:
-
-```taca
+```suvarnam
 {
-    statement;
-    anotherStatement;
+    var mut i32 count = 0;
+    count += 1;
+    return count;
 }
 ```
 
-## Variable Declarations
+`if`, `for`, and `while` statements do not require a semicolon after their body. A function may also have a single statement body or a semicolon in place of a body.
 
-Use the following readable declaration format:
+## Variables
 
-```taca
-var [mut] <datatype> <name> = <value>;
-```
+Typed declarations use `var`, an optional `mut`, a type, a name, and an initializer:
 
-Examples:
-
-```taca
+```suvarnam
 var i32 count = 0;
 var mut i32 total = 10;
-var string title = "Hello";
 ```
 
-Rules:
+The type can be omitted for an inferred declaration:
 
-- `mut` is optional
-- Without `mut`, the variable is immutable
-- With `mut`, the variable is mutable
+```suvarnam
+var title = "Hello";
+var mut ready = true;
+```
+
+List types can have an optional size:
+
+```suvarnam
+var i32[4] values = [1, 2, 3, 4];
+var i32[] samples = [7];
+```
+
+Without `mut`, a variable is declared immutable. `mut` must come immediately after `var`.
 
 ## Assignments
 
-Basic assignment:
+Assignment targets can be expressions, including indexed expressions. The grammar accepts these assignment operators:
 
-```taca
-name = value;
-```
-
-Compound assignments:
-
-```taca
-name += value;
-name -= value;
-name *= value;
-name /= value;
-name %= value;
-name **= value;
-name <<= value;
-name >>= value;
-```
-
-The grammar also allows assignment to a dereferenced target:
-
-```taca
-*ptr = value;
+```suvarnam
+value = 5;
+value += 1;
+value -= 1;
+value *= 2;
+value /= 2;
+value %= 2;
+value **= 2;
+value <<= 1;
+value >>= 1;
+items[0] = value;
 ```
 
 ## Functions
 
-Function with explicit return type:
+A function can declare its return type before its name, or omit the type:
 
-```taca
-fn i32 add(i32 a, i32 b) {
-    return a + b;
+```suvarnam
+fn i32 add(var i32 left, var i32 right) {
+    return left + right;
 }
-```
 
-Function with implicit `void` return type:
-
-```taca
-fn printValue(i32 value) {
+fn log(var string message) {
     return;
 }
 ```
 
-### Parameters
+Parameters use `var`, an optional `mut`, a type, and a name. A variadic parameter uses `...` before its name:
 
-Parameters use:
-
-```taca
-<type> <name>
-```
-
-Example:
-
-```taca
-fn bool valid(i32 count, bool ready) {
-    return ready;
+```suvarnam
+fn logAll(var string... messages) {
+    return;
 }
 ```
 
-### Pointer-like Parameter Types
+Types can be named identifiers or built-in types. A trailing `&` creates a pointer type, and `&&` can express two pointer levels where allowed. The parser limits pointer types to three levels.
 
-The grammar also supports a pointer-style type form:
+## Function calls and expressions
 
-```taca
-<type>& <name>
+Calls use parentheses with comma-separated arguments:
+
+```suvarnam
+add(2, 3);
 ```
 
-## Function Calls
+The expression grammar includes these operators:
 
-Function calls use normal parentheses:
-
-```taca
-sum(1, 2)
-printValue(total)
+```suvarnam
+a + b     a - b     a * b     a / b     a % b     a ** b
+a == b    a != b    a < b      a <= b     a > b     a >= b
+a && b    a || b
+a & b     a | b     a ^ b      a << b     a >> b
+!a        ~a        +a         -a
+&value    *pointer
 ```
 
-Arguments are comma-separated.
+Identifiers support postfix `++` and `--`. Parentheses group expressions. Lists use square brackets and may be indexed:
+
+```suvarnam
+var i32[3] values = [4, 5, 6];
+values[1];
+```
+
+Member access uses `.`. The grammar also supports `->`, `-->`, and `--->` for one, two, and three levels of dereference before member access:
+
+```suvarnam
+point.x;
+pointer->x;
+```
 
 ## Conditionals
 
-The parser uses brace-wrapped conditions for `if`:
+Conditions may be parenthesized, or written directly before a block or colon body:
 
-```taca
-if { condition } statement
-```
-
-With `else`:
-
-```taca
-if { condition } statement else statement
-```
-
-Example:
-
-```taca
-if { count > 0 } {
-    return count;
+```suvarnam
+if (count > 0) {
+    count -= 1;
 } else {
-    return 0;
+    count = 0;
 }
 ```
 
-## While Loops
-
-`while` uses parentheses:
-
-```taca
-while (condition) statement
+```suvarnam
+if count > 0: count -= 1;
 ```
 
-Example:
+## While loops
 
-```taca
-while (count < 10) {
+`while` takes an expression followed by a block or a colon body. It can optionally have an assignment or standalone expression between the condition and body:
+
+```suvarnam
+while count < 10 {
     count += 1;
 }
 ```
 
-## For Loops
+## For loops and ranges
 
-The parser currently uses a colon-based `for` syntax:
+`for` loops iterate over an iterable with `in`. `mut` before the loop variable marks it mutable:
 
-```taca
-for (init : end) statement
-for (init : end : step) statement
+```suvarnam
+for item in [1, 2, 3] {
+    printValue(item);
+}
+
+for mut item in items {
+    item += 1;
+}
 ```
 
-Examples:
+Range expressions use `..`; a third expression can provide a step. `..=` is also accepted for an inclusive range end:
 
-```taca
-for (i = 0 : i < 10) {
+```suvarnam
+for i in 0..10 {
+    printValue(i);
+}
+
+for i in 0..10..2 {
+    printValue(i);
+}
+
+for i in 0..=10 {
     printValue(i);
 }
 ```
 
-```taca
-for (i = 0 : i < 10 : i += 1) {
-    printValue(i);
+The iterable grammar also accepts an identifier, list literal, function call, or parenthesized expression.
+
+## Structs
+
+Struct fields use `var`, an optional `mut`, a type, a name, an optional default, and a semicolon:
+
+```suvarnam
+struct Point {
+    var i32 x = 0;
+    var mut i32 y;
 }
 ```
 
-`init` can be either:
+Struct construction accepts named fields or positional values:
 
-- a declaration
-- an assignment
-
-## Expressions
-
-The grammar supports these expression categories.
-
-### Arithmetic
-
-```taca
-a + b
-a - b
-a * b
-a / b
-a % b
-a ** b
+```suvarnam
+var Point origin = Point { x: 0, y: 0 };
+var Point other = Point { 3, 4 };
 ```
 
-### Comparison
+## Return, break, and continue
 
-```taca
-a == b
-a != b
-a < b
-a <= b
-a > b
-a >= b
-```
+Returns can include an expression or stand alone. All three statements end with semicolons:
 
-### Logical
-
-```taca
-a && b
-a || b
-!a
-```
-
-### Bitwise
-
-```taca
-a & b
-a | b
-a ^ b
-~a
-a << b
-a >> b
-```
-
-### Unary
-
-```taca
-+a
--a
-&a
-*ptr
-```
-
-### Postfix Update
-
-```taca
-count++
-count--
-```
-
-## Grouping
-
-The grammar supports grouped expressions with parentheses:
-
-```taca
-(a + b)
-```
-
-It also accepts square-bracket grouping in expressions:
-
-```taca
-[a + b]
-```
-
-## Return Statements
-
-Return with a value:
-
-```taca
+```suvarnam
 return value;
-```
-
-Return without a value:
-
-```taca
 return;
+break;
+continue;
 ```
 
-## Implementation Note
+## Parser note
 
-This guide reflects the current parser grammar in `src/parser/parser.y`, so some syntax choices may look lower-level than a polished language reference. If the compiler evolves, this page should be updated alongside the grammar.
+This guide documents grammar productions, including forms that may be experimental. It is not a guarantee that all forms are implemented by the compiler at runtime.

@@ -1,6 +1,6 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
-import { tacaLanguage } from './src/lib/taca-language';
+import { suvarnamLanguage } from './src/lib/suvarnam-language';
 
 // You can customise Zod schemas for frontmatter and `meta.json` here
 // see https://fumadocs.dev/docs/mdx/collections
@@ -25,7 +25,7 @@ export default defineConfig({
         dark: 'github-dark',
       },
       lazy: false,
-      langs: [tacaLanguage],
+      langs: [suvarnamLanguage],
     },
   },
 });

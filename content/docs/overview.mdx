@@ -1,147 +1,87 @@
 ---
 title: Language Overview
-description: Core information, supported types, and current language features
+description: Language features described by the current parser grammar
 ---
 
-# TACA Language Overview
+# Suvarnam Language Overview
 
-This page is based on the current public `Hamshik/TACA-lang` repository.
+This overview follows the parser grammar in `suvarnam/src/frontend/parser/parser.yy` and its included `.ly` files. It describes syntax accepted by the parser; it does not claim that every parsed feature is supported by every compiler backend.
 
-According to the repository README:
+## Programs
 
-- The project is referred to there as `Tarkiq-lang`
-- The name is described as meaning "Smart Optimizer"
-- The project provides a shell build script: `./build.sh`
-- The sample command in the README is `./bin/Complier examples/source/test.tq`
+A program can contain imports followed by function definitions and top-level statements. Imports use a quoted path and do not take a semicolon:
 
-## Current Focus
+```suvarnam
+import "math.sa"
 
-From the parser and AST definitions, the language currently appears to focus on:
-
-- Expression-oriented syntax with explicit statement terminators
-- Static data types
-- Mutable and immutable values
-- Functions with typed parameters and optional return types
-- Control flow using `if`, `for`, and `while`
-- Pointer-style address and dereference operators
-- Arithmetic, comparison, logical, and bitwise operations
-- Function calls and return statements
-
-## Supported Literal Kinds
-
-The parser currently recognizes these literal forms:
-
-- Numbers
-- Strings
-- Characters
-- Booleans
-- Identifiers
-
-## Supported Data Types
-
-The AST currently defines these built-in types:
-
-### Signed integers
-
-- `i8`
-- `i16`
-- `i32`
-- `i64`
-- `i128`
-
-### Floating-point types
-
-- `f32`
-- `f64`
-- `f128`
-
-### Unsigned floating-point-like internal variants
-
-- `uf32`
-- `uf64`
-- `uf128`
-
-### Unsigned integers
-
-- `u8`
-- `u16`
-- `u32`
-- `u64`
-- `u128`
-
-### Other core types
-
-- `bool`
-- `string`
-- `char`
-- `void`
-- pointer types
-
-## Feature Summary
-
-### Variables
-
-The declaration system supports mutability and typed declarations.
-
-For documentation purposes, use this readable form for variable declarations:
-
-```taca
-var [mut] <datatype> <name> = <value>;
-```
-
-Notes:
-
-- `mut` is optional
-- Without `mut`, the variable is immutable
-- With `mut`, the variable is mutable
-
-### Functions
-
-Functions are defined with the `fn` keyword.
-
-The parser supports both forms:
-
-```taca
-fn i32 add(i32 a, i32 b) {
-    return a + b;
+fn i32 add(i32 left, i32 right) {
+    return left + right;
 }
 ```
 
-```taca
-fn logValue(i32 value) {
+Functions can have an explicit return type or omit it. Function bodies can be a brace-delimited block or a single statement; a semicolon after `fn ...(...)` declares a function without a body.
+
+## Values and types
+
+Expressions include number, string, character, and boolean literals, identifiers, function calls, list literals, indexing, struct construction, member access, and operators. The grammar accepts named data types as well as built-in data-type tokens. Types can be made into lists with square brackets and pointer types with `&`; pointer types are limited to three levels, with additional restrictions in non-static mode.
+
+Variable declarations begin with `var`. A declaration may specify a type or let the compiler infer it, and `mut` marks it mutable:
+
+```suvarnam
+var i32 count = 0;
+var mut i32 total = 10;
+var title = "Hello";
+var mut enabled = true;
+```
+
+The parser also supports list types, sized or unsized:
+
+```suvarnam
+var i32[4] values = [1, 2, 3, 4];
+var i32[] moreValues = [5];
+```
+
+## Functions and control flow
+
+Functions accept typed parameters. Parameters may be marked mutable with `var mut`, and a final parameter can be variadic using `...`:
+
+```suvarnam
+fn i32 sum(var i32 first, var mut i32 second) {
+    return first + second;
+}
+
+fn log(var string... messages) {
     return;
 }
 ```
 
-This means:
+The grammar supports `if`/`else`, `while`, and `for ... in ...` loops. A `for` iterable may be a list, range, identifier, function call, or parenthesized expression. `break` and `continue` are also statements.
 
-- A function may declare an explicit return type
-- If no return type is written, the parser treats it as `void`
+```suvarnam
+for item in [1, 2, 3] {
+    if (item > 2) {
+        break;
+    }
+}
+```
 
-### Control Flow
+## Structs and collections
 
-The current grammar supports:
+Struct declarations contain `var` fields, optionally mutable and optionally initialized with a default value. Struct values can use named fields or positional values. List literals and indexing use square brackets.
 
-- `if`
-- `if ... else`
-- `for`
-- `while`
-- `return`
+```suvarnam
+struct Point {
+    var i32 x = 0;
+    var mut i32 y;
+}
 
-### Operators
+var Point origin = Point { x: 0, y: 0 };
+```
 
-The language currently supports:
+## Operators
 
-- Arithmetic operators
-- Compound assignment operators
-- Logical operators
-- Comparison operators
-- Bitwise operators
-- Shift operators
-- Unary operators
-- Postfix increment and decrement
-- Function calls
+The grammar includes arithmetic, exponentiation, comparisons, logical and bitwise operators, shifts, assignment and compound assignment, address-of, dereference, and prefix or postfix increment/decrement. See the [syntax guide](/docs/syntax) for the accepted forms.
 
-## Source Note
+## Source note
 
-This page is a human-readable summary of the current repository implementation, not a formal language specification.
+This is a summary of parser syntax, not a complete language specification. The parser source is the authority when syntax examples and this overview differ.

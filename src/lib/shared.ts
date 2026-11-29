@@ -1,4 +1,4 @@
-export const appName = 'TACA';
+export const appName = 'Suvarnam';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
@@ -7,6 +7,6 @@ export const docsContentRoute = '/llms.mdx/docs';
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
   user: 'hamshik',
-  repo: 'taca-lang',
+  repo: 'suvarnam-lang',
   branch: 'main',
 };
