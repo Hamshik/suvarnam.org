@@ -31,7 +31,7 @@ fn report(var str... messages, var i32... codes) {
 }
 ```
 
-Fixed parameters must come before variadic parameters, and all variadic parameters must be at the end of the parameter list. For multiple variadic parameters, use different element types so arguments can be assigned to the correct group; repeating the same element type next to another variadic parameter is ambiguous and rejected.
+Fixed parameters must come before variadic parameters, and all variadic parameters must be at the end of the parameter list. Each variadic parameter must have a different element type. The compiler rejects repeated variadic element types because calls would be ambiguous.
 
 `return` and `ret` are aliases. A function body can be a block or a single statement; a semicolon in place of a body declares a function without one:
 

@@ -3,11 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/sync-suvarnam-grammar.mjs",
     "build": "next build",
+    "predev": "node scripts/sync-suvarnam-grammar.mjs",
     "dev": "next dev",
     "start": "next start",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
-    "postinstall": "fumadocs-mdx",
+    "pretypes:check": "node scripts/sync-suvarnam-grammar.mjs",
+    "postinstall": "node scripts/sync-suvarnam-grammar.mjs && fumadocs-mdx",
     "lint": "eslint"
   },
   "dependencies": {
@@ -28,7 +31,6 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
-    "suvarnam-extension": "https://codeload.github.com/Hamshik/Suvarnam-Shodhana/tar.gz/775c69020c4e9e6300c266ef663e78e9867572c3",
     "tailwind-merge": "^3.6.0",
     "unist-util-visit": "^5.1.0",
     "zod": "^4.4.3"

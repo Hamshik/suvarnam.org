@@ -22,6 +22,9 @@
       "@/*": [
         "./src/*"
       ],
+      "suvarnam-extension/*": [
+        "./.source/suvarnam-extension/*"
+      ],
       "collections/*": [
         "./.source/*"
       ]
