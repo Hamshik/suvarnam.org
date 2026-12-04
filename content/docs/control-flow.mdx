@@ -1,0 +1,79 @@
+---
+title: Control Flow
+description: Conditional statements, loops, ranges, and loop control
+---
+
+# Control Flow
+
+## Conditionals
+
+`if` conditions may be parenthesized or written directly before a block or colon body:
+
+```suvarnam
+if (count > 0) {
+    count -= 1;
+} else {
+    count = 0;
+}
+```
+
+```suvarnam
+if count > 0: count -= 1;
+```
+
+## While loops
+
+`while` takes a condition and a block or colon body. It also accepts an optional assignment or expression after the condition and before the body:
+
+```suvarnam
+while count < 10 {
+    count += 1;
+}
+
+while count < 10: count += 1 {
+    count += 1;
+}
+```
+
+## For loops and ranges
+
+`for` iterates over an identifier, list literal, range, function call, or parenthesized expression. Put `mut` before the loop variable to mark it mutable:
+
+```suvarnam
+for item in [1, 2, 3] {
+    printValue(item);
+}
+
+for mut item in items {
+    item += 1;
+}
+```
+
+Ranges use `..`. A second `..` introduces a step, and `..=` marks an inclusive end:
+
+```suvarnam
+for i in 0..10 {
+    printValue(i);
+}
+
+for i in 0..10..2 {
+    printValue(i);
+}
+
+for i in 0..=10..2 {
+    printValue(i);
+}
+```
+
+## Loop control
+
+`break` and `continue` may be written with or without a trailing semicolon:
+
+```suvarnam
+break;
+continue
+```
+
+## Next step
+
+Continue with [Classes](/docs/classes).

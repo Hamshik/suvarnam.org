@@ -1,0 +1,83 @@
+---
+title: Functions
+description: Function declarations, parameters, modifiers, and calls
+---
+
+# Functions
+
+## Declarations and parameters
+
+A function can specify its return type before its name or omit it:
+
+```suvarnam
+fn i32 add(var i32 left, var i32 right) {
+    return left + right;
+}
+
+fn log(var str message) {
+    ret;
+}
+```
+
+Parameters use `var`, an optional `mut`, a type, and a name. A variadic parameter uses `...` immediately before its name:
+
+```suvarnam
+fn logAll(var str... messages) {
+    return;
+}
+```
+
+`return` and `ret` are aliases. A function body can be a block or a single statement; a semicolon in place of a body declares a function without one:
+
+```suvarnam
+fn i32 declaredOnly();
+```
+
+## Function modifiers
+
+`public` and `pub` are aliases. `private` and `protected` are also accepted access modifiers. Function modifiers appear without a colon and can go before or after `fn`:
+
+```suvarnam
+public fn i32 visible() {
+    return 1;
+}
+
+pub fn i32 alsoVisible() {
+    return 2;
+}
+
+private fn i32 hidden() {
+    return 3;
+}
+
+fn protected i32 restricted() {
+    return 4;
+}
+```
+
+`static` can likewise appear before or after `fn`:
+
+```suvarnam
+static fn i32 helper() {
+    return 0;
+}
+
+fn static i32 anotherHelper();
+```
+
+Inside classes, access labels have a different form and require a colon; see [Classes](/docs/classes).
+
+## Calls
+
+Calls use parentheses and comma-separated arguments. Functions can also be called with no arguments:
+
+```suvarnam
+add(2, 3);
+log();
+```
+
+The parser also accepts instance method calls and static member or method access; see [Expressions and operators](/docs/expressions).
+
+## Next step
+
+Continue with [Control Flow](/docs/control-flow).

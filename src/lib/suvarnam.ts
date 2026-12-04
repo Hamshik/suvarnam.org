@@ -1,5 +1,7 @@
 import type { LanguageRegistration } from '@shikijs/types';
-import rawGrammar from './suvarnam.tmLanguage.json';
+import rawGrammar from 'suvarnam-extension/syntaxes/suvarnam.tmLanguage.json' with {
+  type: 'json',
+};
 
 const { $schema: _schema, ...grammar } = rawGrammar;
 

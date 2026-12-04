@@ -1,0 +1,80 @@
+---
+title: Classes
+description: Class fields, methods, access modifiers, and construction
+---
+
+# Classes
+
+Classes can contain instance fields, static fields, and functions. Fields require a type and semicolon; their initializer is optional. `mut` marks a mutable field:
+
+```suvarnam
+class Point {
+    var i32 x = 0;
+    var mut i32 y;
+
+    static var i32 origin = 0;
+
+    fn i32 getX() {
+        return x;
+    }
+}
+```
+
+## Access labels
+
+Class access labels require a colon and apply to following members. The lexer accepts `public` and its alias `pub`; `private` and `protected` are also valid labels:
+
+```suvarnam
+class AccessExamples {
+    public:
+    var i32 visibleField;
+
+    pub:
+    fn i32 visibleMethod() {
+        return 1;
+    }
+
+    private:
+    var i32 hiddenField;
+
+    fn private i32 hiddenMethod() {
+        return 2;
+    }
+
+    protected:
+    fn i32 restrictedMethod() {
+        return 3;
+    }
+}
+```
+
+Access modifiers on a method declaration are a separate form: `public`, `pub`, `private`, or `protected` can appear without a colon, before or after `fn`. For example, `private fn i32 hidden()` and `fn private i32 hidden()` are both accepted. See [Functions](/docs/functions) for modifier examples.
+
+Class functions can also be marked `static`, before or after `fn`:
+
+```suvarnam
+static fn i32 make() {
+    return 0;
+}
+```
+
+## Construction
+
+Class construction accepts an empty field list, named fields, positional values, or a mixture. A trailing comma is allowed:
+
+```suvarnam
+var Point empty = Point {};
+var Point origin = Point { x: 0, y: 0 };
+var Point other = Point { 3, 4, };
+```
+
+Static members and methods are accessed with `::`:
+
+```suvarnam
+Point::origin;
+Point::make();
+```
+
+## Learning path complete
+
+Return to the [Language Overview](/docs/overview) or revisit any topic from the ordered sidebar.

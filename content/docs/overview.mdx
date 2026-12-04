@@ -1,87 +1,16 @@
 ---
 title: Language Overview
-description: Language features described by the current parser grammar
+description: Start learning Suvarnam in a guided sequence
 ---
 
-# Suvarnam Language Overview
+# Language Overview
 
-This overview follows the parser grammar in `suvarnam/src/frontend/parser/parser.yy` and its included `.ly` files. It describes syntax accepted by the parser; it does not claim that every parsed feature is supported by every compiler backend.
+This documentation is a step-by-step guide to Suvarnam's syntax. It follows the parser grammar in `Suvarnam/src/frontend/parser/parser.yy`, its included `.ly` files, and the lexer keyword definitions.
 
-## Programs
+The guide starts with program structure and syntax, then introduces variables, expressions, functions, control flow, and classes. Each page builds on the previous one; use the ordered sidebar or the next-step link to continue.
 
-A program can contain imports followed by function definitions and top-level statements. Imports use a quoted path and do not take a semicolon:
+These pages describe forms accepted by the parser. They do not guarantee that every form is implemented by the compiler or supported at runtime.
 
-```suvarnam
-import "math.sa"
+## Next step
 
-fn i32 add(i32 left, i32 right) {
-    return left + right;
-}
-```
-
-Functions can have an explicit return type or omit it. Function bodies can be a brace-delimited block or a single statement; a semicolon after `fn ...(...)` declares a function without a body.
-
-## Values and types
-
-Expressions include number, string, character, and boolean literals, identifiers, function calls, list literals, indexing, class construction, member access, and operators. The grammar accepts named data types as well as built-in data-type tokens. Types can be made into lists with square brackets and pointer types with `&`; pointer types are limited to three levels, with additional restrictions in non-static mode.
-
-Variable declarations begin with `var`. A declaration may specify a type or let the compiler infer it, and `mut` marks it mutable:
-
-```suvarnam
-var i32 count = 0;
-var mut i32 total = 10;
-var title = "Hello";
-var mut enabled = true;
-```
-
-The parser also supports list types, sized or unsized:
-
-```suvarnam
-var i32[4] values = [1, 2, 3, 4];
-var i32[] moreValues = [5];
-```
-
-## Functions and control flow
-
-Functions accept typed parameters. Parameters may be marked mutable with `var mut`, and a final parameter can be variadic using `...`:
-
-```suvarnam
-fn i32 sum(var i32 first, var mut i32 second) {
-    return first + second;
-}
-
-fn log(var string... messages) {
-    return;
-}
-```
-
-The grammar supports `if`/`else`, `while`, and `for ... in ...` loops. A `for` iterable may be a list, range, identifier, function call, or parenthesized expression. `break` and `continue` are also statements.
-
-```suvarnam
-for item in [1, 2, 3] {
-    if (item > 2) {
-        break;
-    }
-}
-```
-
-## Structs and collections
-
-class declarations contain `var` fields, optionally mutable and optionally initialized with a default value. class values can use named fields or positional values. List literals and indexing use square brackets.
-
-```suvarnam
-class Point {
-    var i32 x = 0;
-    var mut i32 y;
-}
-
-var Point origin = Point { x: 0, y: 0 };
-```
-
-## Operators
-
-The grammar includes arithmetic, exponentiation, comparisons, logical and bitwise operators, shifts, assignment and compound assignment, address-of, dereference, and prefix or postfix increment/decrement. See the [syntax guide](/docs/syntax) for the accepted forms.
-
-## Source note
-
-This is a summary of parser syntax, not a complete language specification. The parser source is the authority when syntax examples and this overview differ.
+Continue with [Syntax Basics](/docs/syntax).

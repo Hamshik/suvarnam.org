@@ -1,0 +1,67 @@
+---
+title: Expressions and Operators
+description: Expression forms, operators, lists, and member access
+---
+
+# Expressions and Operators
+
+Expressions include number, string, character, and boolean literals; identifiers; function and method calls; list literals; indexing; class construction; member access; and operators.
+
+## Operators
+
+Binary arithmetic and power operators:
+
+```text
++  -  *  /  %  ^^
+```
+
+Comparison and logical operators:
+
+```text
+==  !=  <  <=  >  >=
+&&  ||
+```
+
+Bitwise and shift operators:
+
+```text
+&  |  ^  <<  >>
+```
+
+Unary operators are `!`, `~`, unary `+` and `-`, address-of `&`, and dereference `*`. Postfix `++` and `--` are accepted on identifiers.
+
+Compound assignment operators are `+=`, `-=`, `*=`, `/=`, `%=`, `^^=`, `<<=`, and `>>=`. Assignment also supports `=`.
+
+## Lists and indexing
+
+List literals use square brackets and must contain at least one expression. Lists can be indexed:
+
+```suvarnam
+var i32[3] values = [4, 5, 6];
+values[1];
+```
+
+## Member access and calls
+
+Use `.` for instance member access and method calls, and `::` for static members and methods:
+
+```suvarnam
+point.x;
+point.getX();
+Point::origin;
+Point::create(1);
+```
+
+The parser also accepts `->`, `-->`, and `--->` for member access through one, two, or three pointer levels:
+
+```suvarnam
+pointer->x;
+pointer-->x;
+pointer--->x;
+```
+
+See [Functions](/docs/functions) for function declarations and [Classes](/docs/classes) for class member definitions.
+
+## Next step
+
+Continue with [Functions](/docs/functions).

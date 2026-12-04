@@ -1,0 +1,55 @@
+---
+title: Variables and Types
+description: Variable declarations, built-in types, and assignments
+---
+
+# Variables and Types
+
+## Variable declarations
+
+Declarations start with `var` and require an initializer. The type can be explicit or inferred. Put `mut` immediately after `var` to mark a variable mutable:
+
+```suvarnam
+var i32 count = 0;
+var mut i32 total = 10;
+var title = "Hello";
+var mut ready = true;
+```
+
+Built-in types are signed integers (`i8`, `i16`, `i32`, `i64`, `i128`), unsigned integers (`u8`, `u16`, `u32`, `u64`, `u128`), floating-point types (`f32`, `f64`, `f128`, `uf32`, `uf64`, `uf128`), and `str`, `char`, `bool`, `void`, and `any`. User-defined class names can also be used as types.
+
+## List and pointer types
+
+Types can be nested list types with an optional size:
+
+```suvarnam
+var i32[4] values = [1, 2, 3, 4];
+var i32[] samples = [7];
+```
+
+Append `&` to a type for one pointer level. `&&` adds two levels in static mode. Pointer types are limited to three levels:
+
+```suvarnam
+var i32& pointer = value;
+```
+
+## Assignments
+
+Assignments can target expressions, including indexed expressions. The parser accepts:
+
+```suvarnam
+value = 5;
+value += 1;
+value -= 1;
+value *= 2;
+value /= 2;
+value %= 2;
+value ^^= 2;
+value <<= 1;
+value >>= 1;
+items[0] = value;
+```
+
+## Next step
+
+Continue with [Expressions and Operators](/docs/expressions).

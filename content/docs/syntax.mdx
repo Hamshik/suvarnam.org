@@ -1,222 +1,41 @@
 ---
 title: Syntax Guide
-description: Syntax accepted by the current parser grammar
+description: Guide to Suvarnam syntax and the parser grammar
 ---
 
-# Suvarnam Syntax Guide
+# Syntax Guide
 
-This guide follows `suvarnam/src/frontend/parser/parser.yy` and the `.ly` grammar files it includes.
+This guide follows `Suvarnam/src/frontend/parser/parser.yy`, its included `.ly` files, and the lexer keyword definitions. It describes forms accepted by the parser, not a guarantee that every form is implemented by the compiler or supported at runtime.
 
-## Programs and imports
+Use the topic guides for details:
 
-Imports appear before top-level functions and statements. An import takes a string literal and no semicolon:
+- [Variables and types](/docs/variables)
+- [Functions](/docs/functions)
+- [Expressions and operators](/docs/expressions)
+- [Control flow](/docs/control-flow)
+- [Classes](/docs/classes)
+
+## Programs and statements
+
+Imports precede top-level functions, classes, and statements. An import takes a quoted path and has no semicolon:
 
 ```suvarnam
 import "math.sa"
 ```
 
-Top-level statements can be function definitions or expression statements.
+Blocks use braces. Assignments, expression statements, and returns usually end with a semicolon. `break` and `continue` may include or omit one. Control-flow statements do not need a semicolon after their body.
 
-## Statements and blocks
-
-Assignments, expression statements, returns, `break`, and `continue` end with a semicolon. Blocks use braces and contain statements:
+The lexer accepts single-line comments beginning with `''` and multiline comments delimited by `'''`:
 
 ```suvarnam
-{
-    var mut i32 count = 0;
-    count += 1;
-    return count;
-}
+'' A single-line comment
+'''A
+multiline
+comment'''
 ```
 
-`if`, `for`, and `while` statements do not require a semicolon after their body. A function may also have a single statement body or a semicolon in place of a body.
+`return` and `ret` are aliases. The `public` and `pub` spellings are also aliases; see [Functions](/docs/functions) for modifier syntax and [Classes](/docs/classes) for access labels.
 
-## Variables
+## Next step
 
-Typed declarations use `var`, an optional `mut`, a type, a name, and an initializer:
-
-```suvarnam
-var i32 count = 0;
-var mut i32 total = 10;
-```
-
-The type can be omitted for an inferred declaration:
-
-```suvarnam
-var title = "Hello";
-var mut ready = true;
-```
-
-List types can have an optional size:
-
-```suvarnam
-var i32[4] values = [1, 2, 3, 4];
-var i32[] samples = [7];
-```
-
-Without `mut`, a variable is declared immutable. `mut` must come immediately after `var`.
-
-## Assignments
-
-Assignment targets can be expressions, including indexed expressions. The grammar accepts these assignment operators:
-
-```suvarnam
-value = 5;
-value += 1;
-value -= 1;
-value *= 2;
-value /= 2;
-value %= 2;
-value **= 2;
-value <<= 1;
-value >>= 1;
-items[0] = value;
-```
-
-## Functions
-
-A function can declare its return type before its name, or omit the type:
-
-```suvarnam
-fn i32 add(var i32 left, var i32 right) {
-    return left + right;
-}
-
-fn log(var string message) {
-    return;
-}
-```
-
-Parameters use `var`, an optional `mut`, a type, and a name. A variadic parameter uses `...` before its name:
-
-```suvarnam
-fn logAll(var string... messages) {
-    return;
-}
-```
-
-Types can be named identifiers or built-in types. A trailing `&` creates a pointer type, and `&&` can express two pointer levels where allowed. The parser limits pointer types to three levels.
-
-## Function calls and expressions
-
-Calls use parentheses with comma-separated arguments:
-
-```suvarnam
-add(2, 3);
-```
-
-The expression grammar includes these operators:
-
-```suvarnam
-a + b     a - b     a * b     a / b     a % b     a ** b
-a == b    a != b    a < b      a <= b     a > b     a >= b
-a && b    a || b
-a & b     a | b     a ^ b      a << b     a >> b
-!a        ~a        +a         -a
-&value    *pointer
-```
-
-Identifiers support postfix `++` and `--`. Parentheses group expressions. Lists use square brackets and may be indexed:
-
-```suvarnam
-var i32[3] values = [4, 5, 6];
-values[1];
-```
-
-Member access uses `.`. The grammar also supports `->`, `-->`, and `--->` for one, two, and three levels of dereference before member access:
-
-```suvarnam
-point.x;
-pointer->x;
-```
-
-## Conditionals
-
-Conditions may be parenthesized, or written directly before a block or colon body:
-
-```suvarnam
-if (count > 0) {
-    count -= 1;
-} else {
-    count = 0;
-}
-```
-
-```suvarnam
-if count > 0: count -= 1;
-```
-
-## While loops
-
-`while` takes an expression followed by a block or a colon body. It can optionally have an assignment or standalone expression between the condition and body:
-
-```suvarnam
-while count < 10 {
-    count += 1;
-}
-```
-
-## For loops and ranges
-
-`for` loops iterate over an iterable with `in`. `mut` before the loop variable marks it mutable:
-
-```suvarnam
-for item in [1, 2, 3] {
-    printValue(item);
-}
-
-for mut item in items {
-    item += 1;
-}
-```
-
-Range expressions use `..`; a third expression can provide a step. `..=` is also accepted for an inclusive range end:
-
-```suvarnam
-for i in 0..10 {
-    printValue(i);
-}
-
-for i in 0..10..2 {
-    printValue(i);
-}
-
-for i in 0..=10 {
-    printValue(i);
-}
-```
-
-The iterable grammar also accepts an identifier, list literal, function call, or parenthesized expression.
-
-## Structs
-
-class fields use `var`, an optional `mut`, a type, a name, an optional default, and a semicolon:
-
-```suvarnam
-class Point {
-    var i32 x = 0;
-    var mut i32 y;
-}
-```
-
-class construction accepts named fields or positional values:
-
-```suvarnam
-var Point origin = Point { x: 0, y: 0 };
-var Point other = Point { 3, 4 };
-```
-
-## Return, break, and continue
-
-Returns can include an expression or stand alone. All three statements end with semicolons:
-
-```suvarnam
-return value;
-return;
-break;
-continue;
-```
-
-## Parser note
-
-This guide documents grammar productions, including forms that may be experimental. It is not a guarantee that all forms are implemented by the compiler at runtime.
+Continue with [Variables and Types](/docs/variables).

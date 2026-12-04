@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "index",
+    "---Start here---",
+    "overview",
+    "syntax",
+    "---Language basics---",
+    "variables",
+    "expressions",
+    "functions",
+    "---Program flow---",
+    "control-flow",
+    "---Object-oriented programming---",
+    "classes"
+  ]
+}
