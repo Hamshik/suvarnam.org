@@ -190,16 +190,16 @@ The iterable grammar also accepts an identifier, list literal, function call, or
 
 ## Structs
 
-Struct fields use `var`, an optional `mut`, a type, a name, an optional default, and a semicolon:
+class fields use `var`, an optional `mut`, a type, a name, an optional default, and a semicolon:
 
 ```suvarnam
-struct Point {
+class Point {
     var i32 x = 0;
     var mut i32 y;
 }
 ```
 
-Struct construction accepts named fields or positional values:
+class construction accepts named fields or positional values:
 
 ```suvarnam
 var Point origin = Point { x: 0, y: 0 };

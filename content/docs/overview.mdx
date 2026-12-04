@@ -23,7 +23,7 @@ Functions can have an explicit return type or omit it. Function bodies can be a 
 
 ## Values and types
 
-Expressions include number, string, character, and boolean literals, identifiers, function calls, list literals, indexing, struct construction, member access, and operators. The grammar accepts named data types as well as built-in data-type tokens. Types can be made into lists with square brackets and pointer types with `&`; pointer types are limited to three levels, with additional restrictions in non-static mode.
+Expressions include number, string, character, and boolean literals, identifiers, function calls, list literals, indexing, class construction, member access, and operators. The grammar accepts named data types as well as built-in data-type tokens. Types can be made into lists with square brackets and pointer types with `&`; pointer types are limited to three levels, with additional restrictions in non-static mode.
 
 Variable declarations begin with `var`. A declaration may specify a type or let the compiler infer it, and `mut` marks it mutable:
 
@@ -67,10 +67,10 @@ for item in [1, 2, 3] {
 
 ## Structs and collections
 
-Struct declarations contain `var` fields, optionally mutable and optionally initialized with a default value. Struct values can use named fields or positional values. List literals and indexing use square brackets.
+class declarations contain `var` fields, optionally mutable and optionally initialized with a default value. class values can use named fields or positional values. List literals and indexing use square brackets.
 
 ```suvarnam
-struct Point {
+class Point {
     var i32 x = 0;
     var mut i32 y;
 }
