@@ -18,6 +18,8 @@ var mut ready = true;
 
 Built-in types are signed integers (`i8`, `i16`, `i32`, `i64`, `i128`), unsigned integers (`u8`, `u16`, `u32`, `u64`, `u128`), floating-point types (`f32`, `f64`, `f128`, `uf32`, `uf64`, `uf128`), and `str`, `char`, `bool`, `void`, and `any`. User-defined class names can also be used as types.
 
+The parser rejects `any` as the type of an immutable explicitly typed variable. Function parameters cannot use `any`; use a concrete type instead.
+
 ## List and pointer types
 
 Types can be nested list types with an optional size:

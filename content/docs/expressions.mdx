@@ -7,6 +7,21 @@ description: Expression forms, operators, lists, and member access
 
 Expressions include number, string, character, and boolean literals; identifiers; function and method calls; list literals; indexing; class construction; member access; and operators.
 
+## Names and literals
+
+Identifiers can start with `@`, a letter, or `_`; subsequent characters can also include digits. The lexer recognizes `true` and `false` as boolean literals.
+
+Numbers are integers or decimal numbers, including a leading-dot decimal such as `.5`. Strings use double quotes and character literals use single quotes:
+
+```suvarnam
+var i32 count = 42;
+var f64 ratio = .5;
+var str greeting = "Hello\nworld";
+var char initial = 'S';
+```
+
+String and character literals support escapes including `\n`, `\t`, `\r`, `\\`, `\"`, `\'`, and `\xHH`.
+
 ## Operators
 
 Binary arithmetic and power operators:
@@ -31,6 +46,27 @@ Bitwise and shift operators:
 Unary operators are `!`, `~`, unary `+` and `-`, address-of `&`, and dereference `*`. Postfix `++` and `--` are accepted on identifiers.
 
 Compound assignment operators are `+=`, `-=`, `*=`, `/=`, `%=`, `^^=`, `<<=`, and `>>=`. Assignment also supports `=`.
+
+## Operator precedence
+
+From lowest to highest, the grammar groups operators in this order:
+
+1. Assignments (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `^^=`, `<<=`, `>>=`; right-associative)
+2. `||`
+3. `&&`
+4. Bitwise `|`
+5. Bitwise `^`
+6. Bitwise `&`
+7. Equality (`==`, `!=`)
+8. Comparisons (`<`, `<=`, `>`, `>=`)
+9. Shifts (`<<`, `>>`)
+10. Addition and subtraction (`+`, `-`)
+11. Multiplication, division, and remainder (`*`, `/`, `%`)
+12. Power (`^^`; right-associative)
+13. Increment and decrement (`++`, `--`)
+14. Unary operators (`!`, `~`, unary `+`, unary `-`, `&`, `*`)
+
+Parentheses can be used to make grouping explicit.
 
 ## Lists and indexing
 

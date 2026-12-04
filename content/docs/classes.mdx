@@ -20,6 +20,23 @@ class Point {
 }
 ```
 
+## Instance methods and `self`
+
+In a non-static method, the compiler adds `self` as the first parameter automatically. Use it to access the current instance's fields or call its methods. `self` is an ordinary identifier, not a reserved keyword:
+
+```suvarnam
+class Counter {
+    var i32 count = 0;
+
+    fn i32 increment() {
+        self.count += 1;
+        return self.count;
+    }
+}
+```
+
+Static methods do not receive `self`; use the class name with `::` to access static members.
+
 ## Access labels
 
 Class access labels require a colon and apply to following members. The lexer accepts `public` and its alias `pub`; `private` and `protected` are also valid labels:
