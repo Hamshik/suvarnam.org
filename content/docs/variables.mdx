@@ -7,7 +7,7 @@ description: Variable declarations, built-in types, and assignments
 
 ## Variable declarations
 
-Declarations start with `var` and require an initializer. The type can be explicit or inferred. Put `mut` immediately after `var` to mark a variable mutable:
+Declarations start with `var` and require an initializer. The type can be explicit or inferred. Put `mut` immediately after `var` to mark a variable mutable. A declaration is a statement, so it ends with a semicolon:
 
 ```suvarnam
 var i32 count = 0;
@@ -18,18 +18,30 @@ var mut ready = true;
 
 Built-in types are signed integers (`i8`, `i16`, `i32`, `i64`, `i128`), unsigned integers (`u8`, `u16`, `u32`, `u64`, `u128`), floating-point types (`f32`, `f64`, `f128`, `uf32`, `uf64`, `uf128`), and `str`, `char`, `bool`, `void`, and `any`. User-defined class names can also be used as types.
 
-The parser rejects `any` as the type of an immutable explicitly typed variable. Function parameters cannot use `any`; use a concrete type instead.
+With inference, the initializer determines the variable's type. In static mode, `var mut name = value;` can infer its type without writing `any`. In non-static mode, a mutable declaration without an explicit type is represented as `any` and can change type on reassignment. An explicit `any` type is only accepted on a mutable declaration.
+
+### What the compiler checks
+
+The parser checks the declaration's shape: `var`, optional `mut`, optional type, name, `=`, initializer, and semicolon. The semantic checker then checks the meaning:
+
+- The name must not already be declared in the same scope.
+- An inferred type comes from the initializer. Assigning `null` to an immutable declaration is rejected because its type cannot be usefully inferred; for a mutable inferred declaration, use an explicit pointer type if `null` is intended.
+- A value assigned later must match the declared type. Numeric values can be converted where supported, but an out-of-range numeric literal is rejected.
+- Reassignment requires a mutable target. This also applies when assigning through a list index, class field, or pointer path.
+- List dimensions and pointer target types must match. An unsized list dimension (`[]`) can be filled from its initializer; an explicitly sized dimension must agree with it.
+
+Function parameters have a related parser rule: they always use `var`, may use `mut`, and require an explicit type and name. The parser rejects `any` parameters; use a concrete type. See [Functions](/docs/functions).
 
 ## List and pointer types
 
-Types can be nested list types with an optional size:
+Types can be nested list types with an optional size. A size in a type is written as a numeric literal:
 
 ```suvarnam
 var i32[4] values = [1, 2, 3, 4];
 var i32[] samples = [7];
 ```
 
-Append `&` to a type for one pointer level. `&&` adds two levels in static mode. Pointer types are limited to three levels:
+Append `&` to a type for one pointer level. `&&` adds two levels in static mode. Pointer types are limited to three levels. The parser enforces both limits while reading the type; the semantic checker also checks that pointer assignments use compatible target types:
 
 ```suvarnam
 var i32& pointer = value;
@@ -37,7 +49,7 @@ var i32& pointer = value;
 
 ## Assignments
 
-Assignments can target expressions, including indexed expressions. The parser accepts:
+Assignments can target a variable, an indexed list element, a class member, a static member, or a dereferenced pointer. The parser accepts these operators:
 
 ```suvarnam
 value = 5;
@@ -51,6 +63,8 @@ value <<= 1;
 value >>= 1;
 items[0] = value;
 ```
+
+The parser accepts the operator forms, while the semantic checker verifies that the target exists, is mutable, and has a type compatible with the assigned value. List indices must have type `i32` or `i64`. Compound assignments use the same mutability and type checks as ordinary assignment, along with the relevant operator's type rules. Declarations cannot assign through an index or dereference; declare a variable first, then assign to its element or pointee.
 
 ## Next step
 

@@ -20,6 +20,8 @@ class Point {
 }
 ```
 
+The parser checks the class and member declaration forms. The semantic checker registers class names, checks field default values against their declared types, and rejects duplicate declarations. Member reads and writes are also checked for existence, access level, and mutability.
+
 ## Instance methods and `self`
 
 In a non-static method, the compiler adds `self` as the first parameter automatically. Use it to access the current instance's fields or call its methods. `self` is an ordinary identifier, not a reserved keyword:
@@ -84,6 +86,8 @@ var Point empty = Point {};
 var Point origin = Point { x: 0, y: 0 };
 var Point other = Point { 3, 4, };
 ```
+
+Although the parser accepts a mixture of named and positional entries, the semantic checker rejects mixing the two styles. It also checks that every named field exists, that a field is supplied at most once, that positional entries do not exceed the field count, and that required fields are present. A field with a default value does not need to be supplied. Each supplied value must match that field's type.
 
 Static members and methods are accessed with `::`:
 

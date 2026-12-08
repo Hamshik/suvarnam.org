@@ -11,6 +11,14 @@ Expressions include number, string, character, and boolean literals; identifiers
 
 Identifiers can start with `@`, a letter, or `_`; subsequent characters can also include digits. The lexer recognizes `true` and `false` as boolean literals.
 
+An `@` prefix marks a reference to a global variable:
+
+```suvarnam
+@sharedCount += 1;
+```
+
+The semantic checker resolves that name in global scope and rejects global-variable access in contexts where it is not allowed. The prefix does not declare the variable; it must already exist.
+
 Numbers are integers or decimal numbers, including a leading-dot decimal such as `.5`. Strings use double quotes and character literals use single quotes:
 
 ```suvarnam
@@ -21,6 +29,8 @@ var char initial = 'S';
 ```
 
 String and character literals support escapes including `\n`, `\t`, `\r`, `\\`, `\"`, `\'`, and `\xHH`.
+
+The lexer checks whether quotes close and whether an escape is valid. The parser only checks that a literal appears where an expression is allowed; the semantic checker checks operand types, such as requiring numeric operands for arithmetic. The `null` literal is also accepted as an expression, but its usefulness depends on an expected pointer type.
 
 ## Operators
 
@@ -46,6 +56,8 @@ Bitwise and shift operators:
 Unary operators are `!`, `~`, unary `+` and `-`, address-of `&`, and dereference `*`. Postfix `++` and `--` are accepted on identifiers.
 
 Compound assignment operators are `+=`, `-=`, `*=`, `/=`, `%=`, `^^=`, `<<=`, and `>>=`. Assignment also supports `=`.
+
+The grammar defines which operators can be written and their grouping. The semantic checker verifies that operands support the selected operation and reports incompatible types.
 
 ## Operator precedence
 
@@ -77,6 +89,8 @@ var i32[3] values = [4, 5, 6];
 values[1];
 ```
 
+The grammar requires at least one expression in a list literal, so `[]` is not accepted. The compiler checks that an index is an `i32` or `i64`, and that the target is a list. It also checks list element types and declared dimensions when a list is assigned.
+
 ## Member access and calls
 
 Use `.` for instance member access and method calls, and `::` for static members and methods:
@@ -95,6 +109,16 @@ pointer->x;
 pointer-->x;
 pointer--->x;
 ```
+
+The compiler checks that the named member exists and is accessible, and that pointer member access uses a compatible pointer depth. A syntactically valid member name is not proof that the class has that member.
+
+The conditional operator has the form `condition ? whenTrue : whenFalse`:
+
+```suvarnam
+var str label = ready ? "ready" : "waiting";
+```
+
+The semantic checker verifies the condition and branch types. Parentheses can help make nested expressions clear.
 
 See [Functions](/docs/functions) for function declarations and [Classes](/docs/classes) for class member definitions.
 

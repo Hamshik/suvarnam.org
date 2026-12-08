@@ -33,6 +33,8 @@ fn report(var str... messages, var i32... codes) {
 
 Fixed parameters must come before variadic parameters, and all variadic parameters must be at the end of the parameter list. Each variadic parameter must have a different element type. The compiler rejects repeated variadic element types because calls would be ambiguous.
 
+The parser checks parameter syntax and rejects `any` parameter types. The semantic checker checks duplicate parameter names, argument count and types at each call, and whether a non-`void` function returns a value on every path. Although the grammar permits a declaration ending in `;`, the semantic checker still requires a non-`void` function to return on every path, so a bodyless declaration with a value return type does not pass that check.
+
 `return` and `ret` are aliases. A function body can be a block or a single statement; a semicolon in place of a body declares a function without one:
 
 ```suvarnam
