@@ -46,7 +46,6 @@ Append `&` to a type for one pointer level. `&&` adds two levels in static mode.
 ```suvarnam
 var i32& pointer = value;
 ```
-
 ## Assignments
 
 Assignments can target a variable, an indexed list element, a class member, a static member, or a dereferenced pointer. The parser accepts these operators:
@@ -63,8 +62,15 @@ value <<= 1;
 value >>= 1;
 items[0] = value;
 ```
-
 The parser accepts the operator forms, while the semantic checker verifies that the target exists, is mutable, and has a type compatible with the assigned value. List indices must have type `i32` or `i64`. Compound assignments use the same mutability and type checks as ordinary assignment, along with the relevant operator's type rules. Declarations cannot assign through an index or dereference; declare a variable first, then assign to its element or pointee.
+
+## Null assignment
+
+```suvarnam
+var mut void& name = nil;
+var mut Object name = null;
+```
+`null` and `nil` are alias of it. It is not only limited to pointers but also it can be used in non-pointer too.
 
 ## Next step
 

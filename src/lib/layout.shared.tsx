@@ -11,7 +11,7 @@ export function baseOptions(): BaseLayoutProps {
       title: (
         <span className="flex items-center gap-2">
           <Image
-            src="/icon.ico"
+            src="/icon.png"
             alt=""
             width={32}
             height={32}
