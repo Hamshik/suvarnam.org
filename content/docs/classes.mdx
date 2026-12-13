@@ -89,12 +89,31 @@ var Point other = Point { 3, 4, };
 
 Although the parser accepts a mixture of named and positional entries, the semantic checker rejects mixing the two styles. It also checks that every named field exists, that a field is supplied at most once, that positional entries do not exceed the field count, and that required fields are present. A field with a default value does not need to be supplied. Each supplied value must match that field's type.
 
+The `new` expression form accepts constructor arguments or an aggregate initializer:
+
+```suvarnam
+var Point first = new Point(1, 2);
+var Point second = new Point { x: 1, y: 2 };
+var mut Point third = new mut Point(1, 2);
+```
+
 Static members and methods are accessed with `::`:
 
 ```suvarnam
 Point::origin;
 Point::make();
 ```
+
+### Compiler rules
+
+- Class and field declarations must be unique.
+- Default values must match their field types.
+- Direct field types cannot create an infinitely recursive class layout.
+- Instance fields and methods require an object or `self`; static fields and methods require `Class::name`.
+- `self` is rejected in static methods.
+- Private or protected fields and methods cannot be accessed outside their allowed class context.
+- Named construction fields must exist and appear once; positional construction cannot exceed the field count or mix with named entries.
+- Every required field must be supplied unless it has a default value.
 
 ## Learning path complete
 

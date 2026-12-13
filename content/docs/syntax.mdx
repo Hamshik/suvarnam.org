@@ -36,6 +36,14 @@ comment'''
 
 `return` and `ret` are aliases. The `public` and `pub` spellings are also aliases; see [Functions](/docs/functions) for modifier syntax and [Classes](/docs/classes) for access labels.
 
+## Compiler rules
+
+- Imports must appear before top-level statements.
+- Statements end according to their construct: declarations and expressions normally use `;`, while blocks and control-flow bodies do not.
+- Identifier declarations must be unique in their applicable scope.
+- `break` and `continue` must be inside a loop.
+- `return` and `ret` may not appear outside a function.
+
 ## Next step
 
 Continue with [Variables and Types](/docs/variables).

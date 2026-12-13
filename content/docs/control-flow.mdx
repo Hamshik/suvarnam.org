@@ -82,6 +82,14 @@ continue
 
 The parser accepts these statements anywhere a statement is allowed. The semantic checker requires them to appear inside a loop.
 
+### Compiler rules
+
+- `if` and `while` conditions must have type `bool`.
+- Range bounds and steps must be numeric.
+- `for` iterables must resolve to a range or list.
+- The loop variable receives the iterable's element type and is scoped to the loop body.
+- `break` and `continue` outside a loop are rejected.
+
 ## Next step
 
 Continue with [Classes](/docs/classes).

@@ -41,6 +41,15 @@ The parser checks parameter syntax and rejects `any` parameter types. The semant
 fn i32 declaredOnly();
 ```
 
+### Compiler rules
+
+- Function signatures must be unique; parameter names must be unique within the function.
+- Fixed parameters must precede variadic parameters. Variadic parameters must be at the end, and repeated variadic element types are rejected.
+- Calls must provide compatible arguments and the correct count for fixed parameters.
+- `void` functions cannot return a value.
+- Non-`void` functions must return a value on every control-flow path.
+- `public`, `pub`, `private`, and `protected` are mutually exclusive access modifiers. `static` may occur only once.
+
 ## Function modifiers
 
 `public` and `pub` are aliases. `private` and `protected` are also accepted access modifiers. Function modifiers appear without a colon and can go before or after `fn`:

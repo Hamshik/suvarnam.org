@@ -64,19 +64,21 @@ The grammar defines which operators can be written and their grouping. The seman
 From lowest to highest, the grammar groups operators in this order:
 
 1. Assignments (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `^^=`, `<<=`, `>>=`; right-associative)
-2. `||`
-3. `&&`
-4. Bitwise `|`
-5. Bitwise `^`
-6. Bitwise `&`
-7. Equality (`==`, `!=`)
-8. Comparisons (`<`, `<=`, `>`, `>=`)
-9. Shifts (`<<`, `>>`)
-10. Addition and subtraction (`+`, `-`)
-11. Multiplication, division, and remainder (`*`, `/`, `%`)
-12. Power (`^^`; right-associative)
-13. Increment and decrement (`++`, `--`)
-14. Unary operators (`!`, `~`, unary `+`, unary `-`, `&`, `*`)
+2. Ternary (`condition ? trueValue : falseValue`; right-associative)
+3. `||`
+4. `&&`
+5. Bitwise `|`
+6. Bitwise `^`
+7. Bitwise `&`
+8. Equality (`==`, `!=`)
+9. Comparisons (`<`, `<=`, `>`, `>=`)
+10. Shifts (`<<`, `>>`)
+11. Addition and subtraction (`+`, `-`)
+12. Multiplication, division, and remainder (`*`, `/`, `%`)
+13. Power (`^^`; right-associative)
+14. Increment and decrement (`++`, `--`)
+15. Unary operators (`!`, `~`, unary `+`, unary `-`, `&`, `*`)
+16. Calls and member access (`(...)`, `.`, `::`, `->`, `-->`, `--->`)
 
 Parentheses can be used to make grouping explicit.
 
@@ -119,6 +121,15 @@ var str label = ready ? "ready" : "waiting";
 ```
 
 The semantic checker verifies the condition and branch types. Parentheses can help make nested expressions clear.
+
+### Compiler rules
+
+- `@name` is allowed only for a variable declared in global scope.
+- Ternary conditions must be `bool`, and both branches must have compatible types.
+- Arithmetic and comparison operands must support the selected operation.
+- List indices must be `i32` or `i64`.
+- `->`, `-->`, and `--->` require a pointer with the matching depth.
+- Named and static member access must resolve to an existing, accessible member.
 
 See [Functions](/docs/functions) for function declarations and [Classes](/docs/classes) for class member definitions.
 

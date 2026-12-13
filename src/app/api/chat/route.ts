@@ -73,16 +73,28 @@ const systemPrompt = [
 ].join('\n');
 
 export async function POST(req: Request, ctx: RouteContext<"/api/chat">) {
+  if (!process.env.OPENROUTER_API_KEY) {
+    return Response.json(
+      {
+        error:
+          'The AI service is not configured. Set OPENROUTER_API_KEY on the server.',
+      },
+      { status: 503 },
+    );
+  }
+
   const reqJson = await req.json();
 
   const result = streamText({
-    model: openrouter.chat(process.env.OPENROUTER_MODEL ?? 'anthropic/claude-3.5-sonnet'),
+    model: openrouter.chat(
+      process.env.OPENROUTER_MODEL ?? 'nvidia/nemotron-3.5-lightning:free',
+    ),
+    system: systemPrompt,
     stopWhen: stepCountIs(5),
     tools: {
       search: searchTool,
     },
     messages: [
-      { role: 'system', content: systemPrompt },
       ...(await convertToModelMessages<ChatUIMessage>(reqJson.messages ?? [], {
         convertDataPart(part) {
           if (part.type === 'data-client')
