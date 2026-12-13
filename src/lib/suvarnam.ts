@@ -8,6 +8,6 @@ const { $schema: _schema, ...grammar } = rawGrammar;
 export const suvarnamLanguage: LanguageRegistration = {
   ...grammar,
   name: 'suvarnam',
-  displayName: 'Suvarnam',
+  displayName: '𑎱𑎻𑎮𑎠𑏑𑏌',
   aliases: [],
 };
