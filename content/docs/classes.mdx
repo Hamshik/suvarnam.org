@@ -114,6 +114,29 @@ Point::make();
 - Private or protected fields and methods cannot be accessed outside their allowed class context.
 - Named construction fields must exist and appear once; positional construction cannot exceed the field count or mix with named entries.
 - Every required field must be supplied unless it has a default value.
+## Constructors and destructors
+
+The parser also supports constructor and destructor members. The constructor uses `new` followed by the class name and parameters:
+
+```suvarnam
+class Resource {
+    new Resource(var i32 handle) {
+        self.handle = handle;
+    }
+}
+```
+
+The destructor uses `del`, followed by the class name, and takes no parameters:
+
+```suvarnam
+class Resource {
+    del Resource() {
+        closeResource(self.handle);
+    }
+}
+```
+
+The constructor creates the special `init` method and the destructor creates `del`. The compiler validates constructor arguments and requires the destructor to return `void`.
 
 ## Learning path complete
 

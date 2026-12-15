@@ -130,6 +130,23 @@ The semantic checker verifies the condition and branch types. Parentheses can he
 - List indices must be `i32` or `i64`.
 - `->`, `-->`, and `--->` require a pointer with the matching depth.
 - Named and static member access must resolve to an existing, accessible member.
+## Construction and deletion
+
+Use `new` to construct a class instance with constructor arguments or aggregate field values:
+
+```suvarnam
+var Point first = new Point(1, 2);
+var Point second = new mut Point { x: 1, y: 2 };
+```
+
+The `mut` form marks the constructed aggregate as mutable. `del` calls the delete form for an expression, while `del []` marks deletion of a list or array value:
+
+```suvarnam
+del first;
+del [] values;
+```
+
+The compiler validates the class constructor or aggregate fields and the deleted value.
 
 See [Functions](/docs/functions) for function declarations and [Classes](/docs/classes) for class member definitions.
 
