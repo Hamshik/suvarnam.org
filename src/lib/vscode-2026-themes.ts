@@ -20,7 +20,8 @@ const vscode2026SyntaxTokenColors = {
     ['support.variable', '#c9d1d9'],
     ['keyword.control', 'keyword', '#C586C0'],
     ['entity.name.type', '#4EC9B0'],
-    ['storage.type', 'keyword.modifier', '#FF7B72']
+    ['storage.type.class', 'storage.type.function', 'storage.modifier.mutability', 'keyword.operator.memory', '#C586C0'],
+    ['storage.type', 'keyword.modifier', '#e16c64'],
   ],
   light: [
     ['comment', 'punctuation.definition.comment', 'string.comment', '#6e7781'],
@@ -43,6 +44,7 @@ const vscode2026SyntaxTokenColors = {
     ['support.variable', '#0550ae'],
     ['keyword.control', 'keyword', '#8957A8'],
     ['entity.name.type','keyword.modifier', '#e16c64'],
+    ['storage.type.class', 'storage.type.function', 'storage.modifier.mutability', 'keyword.operator.memory', '#8957A8'],
     ['storage.type', '#0550AE'],
   ],
 } as const;
