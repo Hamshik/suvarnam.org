@@ -69,9 +69,11 @@ class AccessExamples {
 
 Access modifiers on a method declaration are a separate form: `public`, `pub`, `private`, or `protected` can appear without a colon, before or after `fn`. For example, `private fn i32 hidden()` and `fn private i32 hidden()` are both accepted. See [Functions](/docs/functions) for modifier examples.
 
-Class functions can also be marked `static`, before or after `fn`:
+Class fields and functions can also use `public`, `pub`, `private`, `protected`, and `static` modifiers in any order before `var` or before/after `fn`:
 
 ```suvarnam
+public static var i32 count = 0;
+
 static fn i32 make() {
     return 0;
 }
@@ -89,12 +91,12 @@ var Point other = Point { 3, 4, };
 
 Although the parser accepts a mixture of named and positional entries, the semantic checker rejects mixing the two styles. It also checks that every named field exists, that a field is supplied at most once, that positional entries do not exceed the field count, and that required fields are present. A field with a default value does not need to be supplied. Each supplied value must match that field's type.
 
-The `new` expression form accepts constructor arguments or an aggregate initializer:
+The `new` expression form accepts constructor arguments or an aggregate initializer and returns a pointer to the allocated instance:
 
 ```suvarnam
-var Point first = new Point(1, 2);
-var Point second = new Point { x: 1, y: 2 };
-var mut Point third = new mut Point(1, 2);
+var Point& first = new Point(1, 2);
+var Point& second = new Point { x: 1, y: 2 };
+var mut Point& third = new mut Point(1, 2);
 ```
 
 Static members and methods are accessed with `::`:
@@ -116,27 +118,37 @@ Point::make();
 - Every required field must be supplied unless it has a default value.
 ## Constructors and destructors
 
-The parser also supports constructor and destructor members. The constructor uses `new` followed by the class name and parameters:
+The parser also supports constructor and destructor members. A constructor uses `new` followed by an optional class name and parameters:
 
 ```suvarnam
 class Resource {
     new Resource(var i32 handle) {
         self.handle = handle;
     }
+
+    public new() {
+        self.handle = 0;
+    }
 }
 ```
 
-The destructor uses `del`, followed by the class name, and takes no parameters:
+A destructor uses `del` followed by an optional class name and takes no parameters:
 
 ```suvarnam
 class Resource {
     del Resource() {
         closeResource(self.handle);
     }
+
+    private del() {
+        closeResource(self.handle);
+    }
 }
 ```
 
-The constructor creates the special `init` method and the destructor creates `del`. The compiler validates constructor arguments and requires the destructor to return `void`.
+Access modifiers (`public`, `pub`, `private`, `protected`) may appear before or after `new` or `del`, though at most one access modifier is allowed. Constructors and destructors cannot be marked `static`, and may end with `;` instead of a body.
+
+The constructor creates the special `init` method and the destructor creates `del`. The compiler validates constructor arguments, checks access visibility, and requires the destructor to return `void`.
 
 ## Learning path complete
 

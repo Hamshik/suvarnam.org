@@ -91,7 +91,7 @@ var i32[3] values = [4, 5, 6];
 values[1];
 ```
 
-The grammar requires at least one expression in a list literal, so `[]` is not accepted. The compiler checks that an index is an `i32` or `i64`, and that the target is a list. It also checks list element types and declared dimensions when a list is assigned.
+The grammar requires at least one expression in a list literal, so `[]` is not accepted. Use `.size` on a list to get its length as an `i32`. The compiler checks that an index is an `i32` or `i64`, and that the target is a list. It also checks list element types and declared dimensions when a list is assigned.
 
 ## Member access and calls
 
@@ -132,21 +132,31 @@ The semantic checker verifies the condition and branch types. Parentheses can he
 - Named and static member access must resolve to an existing, accessible member.
 ## Construction and deletion
 
-Use `new` to construct a class instance with constructor arguments or aggregate field values:
+Use `new` to allocate and construct a class instance, an array of instances, or an array of class pointers:
 
 ```suvarnam
-var Point first = new Point(1, 2);
-var Point second = new mut Point { x: 1, y: 2 };
+var Point& first = new Point(1, 2);
+var Point& second = new mut Point { x: 1, y: 2 };
+var Point& items = new Point[4](1, 2);
+var Point& mutItems = new mut Point[4](1, 2);
+var Point&& ptrs = new Point*[4];
 ```
 
-The `mut` form marks the constructed aggregate as mutable. `del` calls the delete form for an expression, while `del []` marks deletion of a list or array value:
+`new` returns a pointer to the allocated object or array. The `mut` form marks the allocated object or array as mutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
+
+Use `del` to destroy and free allocated values:
 
 ```suvarnam
 del first;
-del [] values;
+del [] items;
+del *[] ptrs;
 ```
 
-The compiler validates the class constructor or aggregate fields and the deleted value.
+- `del expr` requires a pointer value and invokes the class destructor if defined.
+- `del [] expr` destroys an array or list value.
+- `del *[] expr` is required to destroy an array of class pointers.
+
+The compiler validates the class constructor or aggregate fields, array size types, and the deleted value.
 
 See [Functions](/docs/functions) for function declarations and [Classes](/docs/classes) for class member definitions.
 

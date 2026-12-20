@@ -41,7 +41,7 @@ var i32[4] values = [1, 2, 3, 4];
 var i32[] samples = [7];
 ```
 
-Append `&` to a type for one pointer level. `&&` adds two levels in static mode. Pointer types are limited to three levels. The parser enforces both limits while reading the type; the semantic checker also checks that pointer assignments use compatible target types:
+Append `&` to a type for one pointer level. `&&` adds two levels when `--non-static-mod` is enabled. Pointer types are limited to three levels. The parser enforces both limits while reading the type; the semantic checker also checks that pointer assignments use compatible target types:
 
 ```suvarnam
 var i32& pointer = value;

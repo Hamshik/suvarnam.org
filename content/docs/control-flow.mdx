@@ -87,6 +87,7 @@ The parser accepts these statements anywhere a statement is allowed. The semanti
 - `if` and `while` conditions must have type `bool`.
 - Range bounds and steps must be numeric.
 - `for` iterables must resolve to a range or list.
+- `for mut` requires the iterable itself to be mutable.
 - The loop variable receives the iterable's element type and is scoped to the loop body.
 - `break` and `continue` outside a loop are rejected.
 
