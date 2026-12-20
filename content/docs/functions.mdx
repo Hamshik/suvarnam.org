@@ -7,26 +7,26 @@ description: Function declarations, parameters, modifiers, and calls
 
 ## Declarations and parameters
 
-A function can specify its return type before its name or omit it:
+A function uses `->` followed by a return type, or omits the arrow for a `void` return:
 
 ```suvarnam
-fn i32 add(var i32 left, var i32 right) {
+fn add(i32 left, i32 right) -> i32 {
     return left + right;
 }
 
-fn log(var str message) {
+fn log(str message) {
     ret;
 }
 ```
 
-Parameters use `var`, an optional `mut`, a type, and a name. A variadic parameter uses `...` immediately before its name. The grammar accepts multiple variadic parameters in one function:
+Parameters use an optional `mut`, a type, and a name. A variadic parameter uses `...` immediately before its name. The grammar accepts multiple variadic parameters in one function:
 
 ```suvarnam
-fn logAll(var str... messages) {
+fn logAll(str... messages) {
     return;
 }
 
-fn report(var str... messages, var i32... codes) {
+fn report(str... messages, i32... codes) {
     return;
 }
 ```
@@ -38,7 +38,7 @@ The parser checks parameter syntax and rejects `any` parameter types. The semant
 `return` and `ret` are aliases. A function body can be a block or a single statement; a semicolon in place of a body declares a function without one:
 
 ```suvarnam
-fn i32 declaredOnly();
+fn declaredOnly() -> i32;
 ```
 
 ### Compiler rules
@@ -55,19 +55,19 @@ fn i32 declaredOnly();
 `public` and `pub` are aliases. `private` and `protected` are also accepted access modifiers. Function modifiers appear without a colon and can go before or after `fn`:
 
 ```suvarnam
-public fn i32 visible() {
+public fn visible() -> i32 {
     return 1;
 }
 
-pub fn i32 alsoVisible() {
+pub fn alsoVisible() -> i32 {
     return 2;
 }
 
-private fn i32 hidden() {
+private fn hidden() -> i32 {
     return 3;
 }
 
-fn protected i32 restricted() {
+fn protected restricted() -> i32 {
     return 4;
 }
 ```
@@ -75,11 +75,11 @@ fn protected i32 restricted() {
 `static` can likewise appear before or after `fn`:
 
 ```suvarnam
-static fn i32 helper() {
+static fn helper() -> i32 {
     return 0;
 }
 
-fn static i32 anotherHelper();
+fn static anotherHelper() -> i32;
 ```
 
 Inside classes, access labels have a different form and require a colon; see [Classes](/docs/classes).

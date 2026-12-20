@@ -22,10 +22,10 @@ The semantic checker resolves that name in global scope and rejects global-varia
 Numbers are integers or decimal numbers, including a leading-dot decimal such as `.5`. Strings use double quotes and character literals use single quotes:
 
 ```suvarnam
-var i32 count = 42;
-var f64 ratio = .5;
-var str greeting = "Hello\nworld";
-var char initial = 'S';
+let i32 count = 42;
+let f64 ratio = .5;
+let str greeting = "Hello\nworld";
+let char initial = 'S';
 ```
 
 String and character literals support escapes including `\n`, `\t`, `\r`, `\\`, `\"`, `\'`, and `\xHH`.
@@ -87,7 +87,7 @@ Parentheses can be used to make grouping explicit.
 List literals use square brackets and must contain at least one expression. Lists can be indexed:
 
 ```suvarnam
-var i32[3] values = [4, 5, 6];
+let i32[3] values = [4, 5, 6];
 values[1];
 ```
 
@@ -117,7 +117,7 @@ The compiler checks that the named member exists and is accessible, and that poi
 The conditional operator has the form `condition ? whenTrue : whenFalse`:
 
 ```suvarnam
-var str label = ready ? "ready" : "waiting";
+let str label = ready ? "ready" : "waiting";
 ```
 
 The semantic checker verifies the condition and branch types. Parentheses can help make nested expressions clear.
@@ -135,11 +135,11 @@ The semantic checker verifies the condition and branch types. Parentheses can he
 Use `new` to allocate and construct a class instance, an array of instances, or an array of class pointers:
 
 ```suvarnam
-var Point& first = new Point(1, 2);
-var Point& second = new mut Point { x: 1, y: 2 };
-var Point& items = new Point[4](1, 2);
-var Point& mutItems = new mut Point[4](1, 2);
-var Point&& ptrs = new Point*[4];
+let Point& first = new Point(1, 2);
+let Point& second = new mut Point { x: 1, y: 2 };
+let Point& items = new Point[4](1, 2);
+let Point& mutItems = new mut Point[4](1, 2);
+let Point&& ptrs = new Point*[4];
 ```
 
 `new` returns a pointer to the allocated object or array. The `mut` form marks the allocated object or array as mutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
@@ -148,13 +148,17 @@ Use `del` to destroy and free allocated values:
 
 ```suvarnam
 del first;
-del [] items;
-del *[] ptrs;
+del[] items;
+del*[] ptrs;
+del[&] stackPointerList;
+del[&...] stackPointerList;
 ```
 
 - `del expr` requires a pointer value and invokes the class destructor if defined.
-- `del [] expr` destroys an array or list value.
-- `del *[] expr` is required to destroy an array of class pointers.
+- `del[] expr` destroys an array or list value.
+- `del*[] expr` is required to destroy an array of class pointers.
+- `del[&] expr` destroys each heap object referenced by a stack list of class pointers.
+- `del[&...] expr` is an accepted alternative spelling with the same stack-pointer-list behavior.
 
 The compiler validates the class constructor or aggregate fields, array size types, and the deleted value.
 

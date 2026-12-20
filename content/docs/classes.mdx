@@ -9,12 +9,12 @@ Classes can contain instance fields, static fields, and functions. Fields requir
 
 ```suvarnam
 class Point {
-    var i32 x = 0;
-    var mut i32 y;
+    let i32 x = 0;
+    mut i32 y;
 
-    static var i32 origin = 0;
+    static let i32 origin = 0;
 
-    fn i32 getX() {
+    fn getX() -> i32 {
         return x;
     }
 }
@@ -28,9 +28,9 @@ In a non-static method, the compiler adds `self` as the first parameter automati
 
 ```suvarnam
 class Counter {
-    var i32 count = 0;
+    let i32 count = 0;
 
-    fn i32 increment() {
+    fn increment() -> i32 {
         self.count += 1;
         return self.count;
     }
@@ -46,35 +46,35 @@ Class access labels require a colon and apply to following members. The lexer ac
 ```suvarnam
 class AccessExamples {
     public:
-    var i32 visibleField;
+    let i32 visibleField;
 
     pub:
-    fn i32 visibleMethod() {
+    fn visibleMethod() -> i32 {
         return 1;
     }
 
     private:
-    var i32 hiddenField;
+    let i32 hiddenField;
 
-    fn private i32 hiddenMethod() {
+    fn private hiddenMethod() -> i32 {
         return 2;
     }
 
     protected:
-    fn i32 restrictedMethod() {
+    fn restrictedMethod() -> i32 {
         return 3;
     }
 }
 ```
 
-Access modifiers on a method declaration are a separate form: `public`, `pub`, `private`, or `protected` can appear without a colon, before or after `fn`. For example, `private fn i32 hidden()` and `fn private i32 hidden()` are both accepted. See [Functions](/docs/functions) for modifier examples.
+Access modifiers on a method declaration are a separate form: `public`, `pub`, `private`, or `protected` can appear without a colon, before or after `fn`. For example, `private fn hidden() -> i32` and `fn private hidden() -> i32` are both accepted. See [Functions](/docs/functions) for modifier examples.
 
-Class fields and functions can also use `public`, `pub`, `private`, `protected`, and `static` modifiers in any order before `var` or before/after `fn`:
+Class fields and functions can also use `public`, `pub`, `private`, `protected`, and `static` modifiers in any order before `let` or before/after `fn`:
 
 ```suvarnam
-public static var i32 count = 0;
+public static let i32 count = 0;
 
-static fn i32 make() {
+static fn make() -> i32 {
     return 0;
 }
 ```
@@ -84,9 +84,9 @@ static fn i32 make() {
 Class construction accepts an empty field list, named fields, positional values, or a mixture. A trailing comma is allowed:
 
 ```suvarnam
-var Point empty = Point {};
-var Point origin = Point { x: 0, y: 0 };
-var Point other = Point { 3, 4, };
+let Point empty = Point {};
+let Point origin = Point { x: 0, y: 0 };
+let Point other = Point { 3, 4, };
 ```
 
 Although the parser accepts a mixture of named and positional entries, the semantic checker rejects mixing the two styles. It also checks that every named field exists, that a field is supplied at most once, that positional entries do not exceed the field count, and that required fields are present. A field with a default value does not need to be supplied. Each supplied value must match that field's type.
@@ -94,9 +94,9 @@ Although the parser accepts a mixture of named and positional entries, the seman
 The `new` expression form accepts constructor arguments or an aggregate initializer and returns a pointer to the allocated instance:
 
 ```suvarnam
-var Point& first = new Point(1, 2);
-var Point& second = new Point { x: 1, y: 2 };
-var mut Point& third = new mut Point(1, 2);
+let Point& first = new Point(1, 2);
+let Point& second = new Point { x: 1, y: 2 };
+mut Point& third = new mut Point(1, 2);
 ```
 
 Static members and methods are accessed with `::`:
@@ -122,7 +122,7 @@ The parser also supports constructor and destructor members. A constructor uses 
 
 ```suvarnam
 class Resource {
-    new Resource(var i32 handle) {
+    new Resource(i32 handle) {
         self.handle = handle;
     }
 

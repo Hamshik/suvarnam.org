@@ -1,7 +1,7 @@
 import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { suvarnamLanguage } from './src/lib/suvarnam';
-import { vscode2026DarkTheme, vscode2026LightTheme } from './src/lib/vscode-2026-themes';
+import { vscode2026DarkTheme, vscode2026LightTheme } from './src/lib/theme';
 
 // You can customise Zod schemas for frontmatter and `meta.json` here
 // see https://fumadocs.dev/docs/mdx/collections
