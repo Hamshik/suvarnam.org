@@ -3,8 +3,6 @@ title: Expressions and Operators
 description: Expression forms, operators, lists, and member access
 ---
 
-# Expressions and Operators
-
 Expressions include number, string, character, and boolean literals; identifiers; function and method calls; list literals; indexing; class construction; member access; and operators.
 
 ## Names and literals
@@ -130,19 +128,20 @@ The semantic checker verifies the condition and branch types. Parentheses can he
 - List indices must be `i32` or `i64`.
 - `->`, `-->`, and `--->` require a pointer with the matching depth.
 - Named and static member access must resolve to an existing, accessible member.
+
 ## Construction and deletion
 
 Use `new` to allocate and construct a class instance, an array of instances, or an array of class pointers:
 
 ```suvarnam
 let Point& first = new Point(1, 2);
-let Point& second = new mut Point { x: 1, y: 2 };
-let Point& items = new Point[4](1, 2);
-let Point& mutItems = new mut Point[4](1, 2);
-let Point&& ptrs = new Point*[4];
+let Point& second = new !mut Point { x: 1, y: 2 };
+let Point& items = new !mut Point[4](1, 2);
+let Point& mutItems = new Point[4](1, 2);
+let Point&& ptrs = new !mut Point*[4];
 ```
 
-`new` returns a pointer to the allocated object or array. The `mut` form marks the allocated object or array as mutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
+`new` returns a pointer to the allocated object or array. The `!mut` form marks the allocated object or array as immutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
 
 Use `del` to destroy and free allocated values:
 

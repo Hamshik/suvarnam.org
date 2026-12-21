@@ -3,8 +3,6 @@ title: Classes
 description: Class fields, methods, access modifiers, and construction
 ---
 
-# Classes
-
 Classes can contain instance fields, static fields, and functions. Fields require a type and semicolon; their initializer is optional. `mut` marks a mutable field:
 
 ```suvarnam
@@ -116,6 +114,7 @@ Point::make();
 - Private or protected fields and methods cannot be accessed outside their allowed class context.
 - Named construction fields must exist and appear once; positional construction cannot exceed the field count or mix with named entries.
 - Every required field must be supplied unless it has a default value.
+
 ## Constructors and destructors
 
 The parser also supports constructor and destructor members. A constructor uses `new` followed by an optional class name and parameters:

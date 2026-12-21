@@ -3,8 +3,6 @@ title: Variables and Types
 description: Variable declarations, built-in types, and assignments
 ---
 
-# Variables and Types
-
 ## Variable declarations
 
 Immutable declarations start with `let` and require an initializer. Mutable declarations start with `mut`, and may omit the initializer when an explicit type is given (defaulting to `null`). In both forms, the type can be explicit or inferred from an initializer. A declaration is a statement, so it ends with a semicolon:
@@ -47,6 +45,7 @@ Append `&` to a type for one pointer level. `&&` adds two levels when `--non-sta
 ```suvarnam
 let i32& pointer = value;
 ```
+
 ## Assignments
 
 Assignments can target a variable, an indexed list element, a class member, a static member, or a dereferenced pointer. The parser accepts these operators:
@@ -63,6 +62,7 @@ value <<= 1;
 value >>= 1;
 items[0] = value;
 ```
+
 The parser accepts the operator forms, while the semantic checker verifies that the target exists, is mutable, and has a type compatible with the assigned value. List indices must have type `i32` or `i64`. Compound assignments use the same mutability and type checks as ordinary assignment, along with the relevant operator's type rules. Declarations cannot assign through an index or dereference; declare a variable first, then assign to its element or pointee.
 
 ### Compiler rules
@@ -81,6 +81,7 @@ The parser accepts the operator forms, while the semantic checker verifies that 
 mut void& name = nil;
 mut Object name = null;
 ```
+
 `null` and `nil` are aliases for the null literal. It is not limited to pointers: with an explicit non-pointer type, the compiler can use `null` as the expected type for initialization or assignment. An immutable declaration cannot be initialized with `null`, and a mutable declaration with no explicit type and no usable expected type is ambiguous.
 
 ## Next step
