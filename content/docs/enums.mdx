@@ -1,0 +1,56 @@
+---
+title: Enums
+description: Enum syntax and the planned integer-valued enum behavior
+---
+
+The parser grammar recognizes both `enum` and `enum class` declarations. Enum
+semantic analysis and runtime support have not been implemented yet, so the
+forms below describe the grammar and intended design; they are not currently
+usable as compiled Suvarnam code.
+
+## Basic enums
+
+A basic enum contains comma-separated identifiers. Each identifier may have an
+`= expression` initializer:
+
+```suvarnam
+enum Like {
+    LIKE = 1,
+    DISLIKE = -1
+}
+```
+
+The intended design is for enum members to be ordinary integer values chosen
+by the author. For example, `LIKE` should have the integer value `1`, and
+expressions such as `LIKE + 1` should work wherever an integer is accepted.
+This behavior, including value checking and how members without an explicit
+initializer are handled, is not implemented yet.
+
+## Enum classes
+
+The grammar also accepts an `enum class` form. Its members can use
+parenthesized arguments, followed by a semicolon and class members:
+
+```suvarnam
+enum class Example {
+    FIRST(1),
+    SECOND(2);
+    fn value() -> i32 {
+        return 1;
+    }
+}
+```
+
+This syntax is inspired by Java- and C++-style enums, but its meaning and
+compiler support are still to be implemented.
+
+## Grammar notes
+
+- A basic `enum` uses `enum Name { MEMBER, OTHER = expression }`.
+- An `enum class` uses `enum class Name { VARIANT(args); class-members }`.
+- Enum declarations are accepted at the top level by the parser.
+- The parser grammar is in `Suvarnam/src/frontend/parser/parser.yy` and
+  `Suvarnam/src/frontend/parser/obj.ly`.
+
+Continue to [Classes](/docs/classes) or return to the
+[Language Overview](/docs/overview)

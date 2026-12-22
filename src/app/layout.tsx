@@ -16,12 +16,6 @@ const mallige = localFont({
   display: 'swap',
 });
 
-const jetBrainsMono = localFont({
-  src: '../../public/fonts/JetBrainsMono-Regular.woff',
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
-
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
@@ -35,7 +29,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${mallige.variable} ${jetBrainsMono.variable}`}
+      className={`${inter.variable} ${mallige.variable}`}
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">

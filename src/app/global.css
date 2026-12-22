@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&display=swap');
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
@@ -14,7 +15,7 @@ code,
 pre,
 kbd,
 samp {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: 'Google Sans Code', monospace;
 }
 
 html > body[data-scroll-locked] {
