@@ -1,56 +1,129 @@
 ---
 title: Enums
-description: Enum syntax and the planned integer-valued enum behavior
+description: Integer-valued enums and enum classes with constructor payloads
 ---
 
-The parser grammar recognizes both `enum` and `enum class` declarations. Enum
-semantic analysis and runtime support have not been implemented yet, so the
-forms below describe the grammar and intended design; they are not currently
-usable as compiled Suvarnam code.
+Enums declare a named set of public static variants. Both basic integer enums
+and enum classes are implemented by semantic analysis and lowered to named
+class types at HIR generation.
 
 ## Basic enums
 
-A basic enum contains comma-separated identifiers. Each identifier may have an
-`= expression` initializer:
+A basic enum uses comma-separated identifiers. A variant may have an integer
+initializer:
 
 ```suvarnam
 enum Like {
+    NONE,
     LIKE = 1,
-    DISLIKE = -1
+    DISLIKE = -1,
+    UNKNOWN = 10
 }
 ```
 
-The intended design is for enum members to be ordinary integer values chosen
-by the author. For example, `LIKE` should have the integer value `1`, and
-expressions such as `LIKE + 1` should work wherever an integer is accepted.
-This behavior, including value checking and how members without an explicit
-initializer are handled, is not implemented yet.
+Variant values are integers. Access a variant with `EnumName::VariantName`:
+
+```suvarnam
+let i32 first = Like::NONE;
+let i32 second = Like::LIKE;
+let i32 next = Like::LIKE + 1;
+```
+
+Implicit values follow the previous explicit integer value:
+
+```suvarnam
+enum Status {
+    STOPPED = 10,
+    RUNNING,
+    FAILED = 20,
+    UNKNOWN
+}
+```
+
+This assigns `STOPPED = 10`, `RUNNING = 11`, `FAILED = 20`, and
+`UNKNOWN = 21`. Integer initializers may use unary `+` or `-` and the
+compile-time operators `+`, `-`, `*`, `/`, and `%`.
+
+If no value is available to continue from, an implicit variant must use an
+explicit value. For example, the first variant may omit `= 0`, but a variant
+after a non-integer or unknown value initializer cannot omit its value.
+
+Basic enum variants are public, immutable static fields. They must have unique
+names within the enum. An enum name cannot redeclare an existing struct or
+class.
 
 ## Enum classes
 
-The grammar also accepts an `enum class` form. Its members can use
-parenthesized arguments, followed by a semicolon and class members:
+An enum class combines named variants with payload values and normal class
+members. Variant arguments appear before a semicolon; class fields and
+functions follow it:
 
 ```suvarnam
 enum class Example {
     FIRST(1),
     SECOND(2);
-    fn value() -> i32 {
-        return 1;
+
+    pub let i32 value;
+
+    fn new(i32 value) {
+        self.value = value;
     }
+
+    fn get() -> i32 {
+        return self.value;
+    }
+}
+
+let i32 value = Example::FIRST.value;
+```
+
+Access a variant with `EnumName::VariantName`. Because variants are public
+static fields, class fields and methods on a variant use ordinary member
+access, such as `Example::FIRST.value` or `Example::FIRST.get()`.
+
+Variant names must be unique. Variant arguments are checked against the enum
+class constructor signature. The constructor must be an instance method named
+by the enum class's `new`/`init` declaration, and it does not accept the
+implicit `self` parameter as a variant argument.
+
+An enum class variant may omit arguments if the constructor call is valid:
+
+```suvarnam
+enum class Toggle {
+    OFF,
+    ON;
 }
 ```
 
-This syntax is inspired by Java- and C++-style enums, but its meaning and
-compiler support are still to be implemented.
+Arguments without a constructor are rejected. The enum class itself is
+registered as a class, and its public static variants are added to that class.
+
+## Compiler rules
+
+- Use `EnumName::VariantName` to read a basic enum value or enum class variant.
+- Basic enum variant names must be unique within the enum.
+- A basic enum initializer must be integer-valued for implicit value
+  calculation. Unsupported or non-integer explicit expressions end implicit
+  sequencing until another valid integer initializer restarts it.
+- Integer arithmetic in enum initializers is checked for overflow and division
+  by zero.
+- Enum and class names must not conflict with an existing struct or enum class
+  declaration.
+- Enum class constructor arguments are validated by constructor signature.
+  Constructors must be instance methods.
+- Enum class variants are public static fields and must not conflict with
+  fields already declared by the enum class.
+- Enum class class members follow normal class access, mutability, and method
+  rules.
+- A plain enum does not accept variant argument lists.
 
 ## Grammar notes
 
-- A basic `enum` uses `enum Name { MEMBER, OTHER = expression }`.
-- An `enum class` uses `enum class Name { VARIANT(args); class-members }`.
-- Enum declarations are accepted at the top level by the parser.
-- The parser grammar is in `Suvarnam/src/frontend/parser/parser.yy` and
-  `Suvarnam/src/frontend/parser/obj.ly`.
+- A basic enum uses `enum Name { MEMBER, OTHER = expression }`.
+- An enum class uses `enum class Name { VARIANT(args); class-members }`.
+- Enum declarations are top-level declarations.
+- Enum class variants are separated by commas and must be followed by `;`
+  before class members. A basic enum must close with `}` after its variants.
 
 Continue to [Classes](/docs/classes) or return to the
 [Language Overview](/docs/overview)
