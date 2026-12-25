@@ -1,0 +1,67 @@
+---
+title: How Loops Are Handled Under the Hood
+description: Desugaring of for loops, list iteration, and stepped while loops into basic while loops.
+---
+
+In Suvarnam, all loop constructs (`for` and `while`) are lowered to basic `while` loops during compilation.
+
+## Range-Based `for` Loops
+
+```suvarnam
+for i in 0..10 {
+    printValue(i);
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+let i32 i = 0;
+while i < 10 {
+    printValue(i);
+    i += 1;
+}
+```
+
+### Iterating Over a List Literal
+
+When iterating over a list literal, the compiler generates an internal index counter and binds each element to the loop variable:
+
+```suvarnam
+for item in [1, 2, 3] {
+    printValue(item);
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+let i32 counter = 0;
+let i32 list = [1, 2, 3];
+while counter < len(list) {
+    let i32 item = list[counter];
+    printValue(item);
+    counter += 1;
+}
+```
+
+### `while` Loops with Step Expressions
+
+When a `while` loop includes an inline update expression after `:`:
+
+```suvarnam
+while count < 10: count += 1 {
+    printValue(count);
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+while count < 10 {
+    count += 1;
+    printValue(count);
+}
+```
+
+> **Note:** At the IR level, the update expression is executed on each iteration via a jump instruction at the end of the loop body until the condition evaluates to `false`.

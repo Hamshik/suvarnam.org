@@ -1,0 +1,52 @@
+---
+title: How Global Variables Work Under the Hood
+description: Global variable scoping, the @ operator, memory placement, and runtime initialization.
+---
+
+A global variable is declared at module/global scope and can be accessed anywhere in the program:
+
+- Use the suffix `@` operator to explicitly reference a global variable. If there is no name collision in the current local scope, the `@` suffix can be omitted.
+- **Compile-time constants** are stored directly in the program's data segment.
+- **Non-constant values** are initialized at runtime and stored on the heap. The compiler generates a hidden `globalInit()` function to initialize them before program logic executes.
+
+## Example
+
+```suvarnam
+let globalVar = 10;
+let nonConstGlobalVar = new Object();
+```
+
+**Desugared output:**
+
+```suvarnam
+let `globalVar` = 10;
+let Object& `nonConstGlobalVar` = null;
+
+static fn globalInit() -> void {
+    nonConstGlobalVar = new alloc(len(Object));
+    `Object::new`(nonConstGlobalVar);
+}
+
+fn main() -> i32 {
+    globalInit();
+    // remaining program code
+}
+```
+
+### Value vs. Pointer Types
+
+If `nonConstGlobalVar` expects a non-pointer type, the compiler dereferences the allocated pointer when passing it to the constructor:
+
+```suvarnam
+let Object nonConstGlobalVar = null;
+
+static fn globalInit() -> void {
+    nonConstGlobalVar = *alloc(len(Object));
+    `Object::new`(&nonConstGlobalVar);
+}
+```
+
+## Design Trade-offs
+
+- **Performance:** Heavy use of non-constant global variables increases startup cost because each one must be initialized at runtime (for small objects, this overhead is negligible).
+- **Simplicity:** Lowering static class fields and enum members into global variables keeps the compiler implementation clean and allows non-constant values without restricting users to compile-time literals.

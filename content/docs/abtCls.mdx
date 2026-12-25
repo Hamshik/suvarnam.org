@@ -1,0 +1,106 @@
+---
+title: How Classes and Enums Work Under the Hood
+description: Desugaring of class fields, methods, constructors, static members, and enums into low-level structs and functions.
+---
+
+## Classes
+
+In Suvarnam, classes are syntactic sugar for organizing data and functions into a single entity. Under the hood, they desugar into plain structs and standalone functions:
+
+- **Instance fields** become regular struct members accessed via pointer/dot dereferencing.
+- **Non-static methods** become standalone functions with an implicit first `self` parameter referencing the instance.
+- **Static methods** become standalone functions with no `self` parameter and can be called without an instance.
+- **Static fields** are lowered to global-scope variables. Constant values are placed in the static data segment, while non-constant values are initialized at runtime on the heap when first accessed (via a compiler-generated initializer function).
+
+### Example: Class Definition
+
+```suvarnam
+class MyClass {
+    pub:
+    static let i32 staticField = 10;
+    let i32 instanceField;
+
+    fn new(i32 value)
+        instanceField = value;
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+class MyClass {
+    int instanceField;
+}
+
+let i32 `MyClass::staticField` = 10;
+
+fn MyClass_new(MyClass& self, i32 value) -> void {
+    self->instanceField = value;
+}
+```
+
+### Example: Instantiation and Access
+
+```suvarnam
+let obj = new MyClass(20);
+print(obj.instanceField);     // prints 20
+print(MyClass::staticField);  // prints 10
+```
+
+**Desugared output:**
+
+```suvarnam
+let obj = alloc(len(MyClass));
+MyClass_new(obj, 20);
+print(obj->instanceField);     // prints 20
+print(`MyClass::staticField`); // prints 10
+```
+
+---
+
+## Enums
+
+Enums define a set of named constants. Internally, Suvarnam models enums as classes containing `static` constant fields, which are then desugared into global-scope variables.
+
+Suvarnam supports two enum forms:
+
+1. **Basic enums** (C++-style): Lowered to global integer constants.
+2. **Class enums** (Java-style): Lowered to classes with a constructor taking a string parameter to initialize the enum fields.
+
+### Example: Basic Enum
+
+```suvarnam
+enum Color {
+    RED,
+    GREEN,
+    BLUE
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+let i32 `Color::RED` = 0;
+let i32 `Color::GREEN` = 1;
+let i32 `Color::BLUE` = 2;
+```
+
+### Example: Object Enum
+
+```suvarnam
+enum Shape {
+    CIRCLE = new Circle{},
+    SQUARE =new Square{},
+    TRIANGLE = new Triangle{}
+}
+```
+
+**Desugared output:**
+
+```suvarnam
+let Shape `Shape::CIRCLE` = new Circle{};
+let Shape `Shape::SQUARE = new Square{};
+let Shape `Shape::TRIANGLE` = new Triangle{};
+```
+
+> **Note:** The output above is simplified. Because these enum values are non-constant objects, the compiler generates an initialization function that runs before `main()` to allocate and construct them.

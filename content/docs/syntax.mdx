@@ -1,11 +1,9 @@
 ---
 title: Syntax Guide
-description: Guide to Suvarnam syntax and the parser grammar
+description: Program structure, comments, keywords, and core compiler rules
 ---
 
-This guide follows `Suvarnam/src/frontend/parser/parser.yy`, its included `.ly` files, and the lexer keyword definitions. It describes forms accepted by the parser, not a guarantee that every form is implemented by the compiler or supported at runtime.
-
-Use the topic guides for details:
+For detailed syntax by feature, see:
 
 - [Variables and types](/docs/variables)
 - [Functions](/docs/functions)
@@ -14,36 +12,43 @@ Use the topic guides for details:
 - [Classes](/docs/classes)
 - [Enums](/docs/enums)
 
-## Programs and statements
+## Program structure
 
-Imports precede top-level functions, classes, and statements. An import takes a quoted path and has no semicolon:
+Imports must appear before top-level functions, classes, and statements. Each import takes a quoted path without a trailing semicolon:
 
 ```suvarnam
 import "math.sa"
 ```
 
-Blocks use braces. Assignments, expression statements, and returns usually end with a semicolon. `break` and `continue` may include or omit one. Control-flow statements do not need a semicolon after their body.
+Blocks are enclosed in `{ ... }`. Declarations, assignments, expression statements, and returns generally end with `;`. Control-flow bodies do not need a trailing semicolon, and `break` and `continue` may omit it.
 
-The lexer accepts single-line comments beginning with `''` and multiline comments delimited by `'''`:
+## Comments
+
+Single-line comments start with `''`, and multiline comments are wrapped in `'''`:
 
 ```suvarnam
-'' A single-line comment
-'''A
-multiline
-comment'''
+'' Single-line comment
+
+'''
+Multiline
+comment
+'''
 ```
 
-`return` and `ret` are aliases. The `public` and `pub` spellings are also aliases; see [Functions](/docs/functions) for modifier syntax and [Classes](/docs/classes) for access labels.
+## Aliases and keywords
 
-## Compiler rules
+- `return` and `ret` are aliases.
+- `public` and `pub` are aliases (see [Functions](/docs/functions) and [Classes](/docs/classes)).
+- Reserved keywords: `let`, `mut`, `new`, `del`, `in`, `static`, `break`, `continue`, `import`, `if`, `else`, `for`, `while`, `null`, and `nil`.
+- Lines or words starting with `#` are compiler/lexer directives; unknown directives produce an error.
 
-- Imports must appear before top-level statements.
-- Statements end according to their construct: declarations and expressions normally use `;`, while blocks and control-flow bodies do not.
-- Identifier declarations must be unique in their applicable scope.
-- `break` and `continue` must be inside a loop.
-- `return` and `ret` may not appear outside a function.
+## Core compiler rules
 
-The lexer also recognizes `let`, `mut`, `new`, `del`, `in`, `static`, `break`, `continue`, `import`, `if`, `else`, `for`, `while`, `null`, and `nil`. Words beginning with `#` are directives for the lexer; an unknown directive is rejected.
+- Imports must precede top-level statements.
+- Declarations must be unique within their scope.
+- `break` and `continue` are only valid inside loops.
+- `return` and `ret` are only valid inside functions.
+- Unknown `#` directives are rejected by the lexer.
 
 ## Next step
 
