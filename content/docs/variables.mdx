@@ -5,31 +5,31 @@ description: Variable declarations, built-in types, and assignments
 
 ## Variable declarations
 
-Immutable declarations start with `let` and require an initializer. Mutable declarations start with `mut`, and may omit the initializer when an explicit type is given (defaulting to `null`). In both forms, the type can be explicit or inferred from an initializer. A declaration is a statement, so it ends with a semicolon:
+Immutable declarations start with `let` and require an initializer. Mutable declarations start with `var`, and may omit the initializer when an explicit type is given (defaulting to `null`). In both forms, the type can be explicit or inferred from an initializer. A declaration is a statement, so it ends with a semicolon:
 
 ```suvarnam
 let i32 count = 0;
-mut i32 total = 10;
-mut i32 pending;
+var i32 total = 10;
+var i32 pending;
 let title = "Hello";
-mut ready = true;
+var ready = true;
 ```
 
 Built-in types are signed integers (`i8`, `i16`, `i32`, `i64`, `i128`), unsigned integers (`u8`, `u16`, `u32`, `u64`, `u128`), floating-point types (`f32`, `f64`, `f128`, `uf32`, `uf64`, `uf128`), and `str`, `char`, `bool`, `void`, and `any`. User-defined class names can also be used as types.
 
-With inference, the initializer determines the variable's type. In static mode, `mut name = value;` can infer its type without writing `any`. In non-static mode, a mutable declaration without an explicit type is represented as `any` and can change type on reassignment. An explicit `any` type is only accepted on a mutable declaration.
+With inference, the initializer determines the variable's type. In static mode, `var name = value;` can infer its type without writing `any`. In non-static mode, a mutable declaration without an explicit type is represented as `any` and can change type on reassignment. An explicit `any` type is only accepted on a mutable declaration.
 
 ### What the compiler checks
 
-The parser checks the declaration's shape: `let` or `mut`, optional type, name, optional `= initializer` (required for `let` and for `mut` without a type), and semicolon. The semantic checker then checks the meaning:
+The parser checks the declaration's shape: `let` or `var`, optional type, name, optional `= initializer` (required for `let` and for `var` without a type), and semicolon. The semantic checker then checks the meaning:
 
 - The name must not already be declared in the same scope.
-- An inferred type comes from the initializer. Assigning `null` to an immutable `let` declaration is rejected because its type cannot be usefully inferred; for a mutable declaration, use an explicit type (such as `mut Type name;` or `mut void& name = nil;`).
+- An inferred type comes from the initializer. Assigning `null` to an immutable `let` declaration is rejected because its type cannot be usefully inferred; for a mutable declaration, use an explicit type (such as `var Type name;` or `var void& name = nil;`).
 - A value assigned later must match the declared type. Numeric values can be converted where supported, but an out-of-range numeric literal is rejected.
 - Reassignment requires a mutable target. This also applies when assigning through a list index, class field, or pointer path.
 - List dimensions and pointer target types must match. An unsized list dimension (`[]`) can be filled from its initializer; an explicitly sized dimension must agree with it.
 
-Function parameters have a related parser rule: they use an optional `mut`, a required explicit type, and a name. They do not use `let`. The parser rejects `any` parameters; use a concrete type. See [Functions](/docs/functions).
+Function parameters have a related parser rule: they use an optional `var`, a required explicit type, and a name. They do not use `let`. The parser rejects `any` parameters; use a concrete type. See [Functions](/docs/functions).
 
 ## List and pointer types
 
@@ -67,10 +67,10 @@ The parser accepts the operator forms, while the semantic checker verifies that 
 
 ### Compiler rules
 
-- `let` bindings are immutable; `mut` bindings are mutable.
+- `let` bindings are immutable; `var` bindings are mutable.
 - A declaration name cannot already exist in the same applicable scope.
 - Immutable `let` declarations must be initialized, cannot use `any`, and cannot be initialized with `null`.
-- `mut` declarations with an explicit type may omit the initializer; `mut` declarations without an explicit type are inferred in static mode and may use dynamic `any` behavior in `--non-static-mod`.
+- `var` declarations with an explicit type may omit the initializer; `var` declarations without an explicit type are inferred in static mode and may use dynamic `any` behavior in `--non-static-mod`.
 - Numeric literals must fit the declared target type.
 - Reassignment requires a mutable target and a compatible value type.
 - List indices must be `i32` or `i64`; list dimensions and element types must match.
@@ -78,8 +78,8 @@ The parser accepts the operator forms, while the semantic checker verifies that 
 ## Null assignment
 
 ```suvarnam
-mut void& name = nil;
-mut Object name = null;
+var void& name = nil;
+var Object name = null;
 ```
 
 `null` and `nil` are aliases for the null literal. It is not limited to pointers: with an explicit non-pointer type, the compiler can use `null` as the expected type for initialization or assignment. An immutable declaration cannot be initialized with `null`, and a mutable declaration with no explicit type and no usable expected type is ambiguous.

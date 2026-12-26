@@ -3,12 +3,12 @@ title: Classes
 description: Class fields, methods, access modifiers, and construction
 ---
 
-Classes can contain instance fields, static fields, and functions. Fields require a type and semicolon; their initializer is optional. `mut` marks a mutable field:
+Classes can contain instance fields, static fields, and functions. Fields require a type and semicolon; their initializer is optional. `var` marks a mutable field:
 
 ```suvarnam
 class Point {
     let i32 x = 0;
-    mut i32 y;
+    var i32 y;
 
     static let i32 origin = 0;
 
@@ -94,7 +94,7 @@ The `new` expression form accepts constructor arguments or an aggregate initiali
 ```suvarnam
 let Point& first = new Point(1, 2);
 let Point& second = new Point { x: 1, y: 2 };
-mut Point& third = new mut Point(1, 2);
+var Point& third = new mut Point(1, 2);
 ```
 
 Static members and methods are accessed with `::`:

@@ -141,7 +141,7 @@ let Point& mutItems = new Point[4](1, 2);
 let Point&& ptrs = new !mut Point*[4];
 ```
 
-`new` returns a pointer to the allocated object or array. The `!mut` form marks the allocated object or array as immutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
+`new` returns a pointer to the allocated object or array. The `!var` form marks the allocated object or array as immutable. For array allocations (`new Class[size](...)` and `new Class*[size]`), the size expression must be an integer (`i8`–`i64` or `u8`–`u64`).
 
 Use `del` to destroy and free allocated values:
 
